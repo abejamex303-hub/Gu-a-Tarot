@@ -1,0 +1,56 @@
+name: Deploy Tarot Guide to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Validar que exista index.html
+        run: |
+          if [ ! -f index.html ]; then
+            echo "::error::No se encontró index.html en la raíz del repo."
+            exit 1
+          fi
+          echo "index.html OK ($(wc -c < index.html) bytes)"
+
+      - name: Preparar artefacto
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          # Si luego agregás assets, copiá acá:
+          # cp -r assets _site/ 2>/dev/null || true
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
