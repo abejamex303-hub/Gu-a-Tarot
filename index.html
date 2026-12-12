@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía visual de tarot</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Patrick+Hand&display=swap">
+<style>
+body{margin:0;background:#FBF7EE}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px) minmax(0,1fr);gap:32px;align-items:start}
+.col{display:flex;flex-direction:column;gap:26px;min-width:0}
+@media (max-width:1020px){.cols{grid-template-columns:minmax(0,1fr)}.centro{order:-1}}
+.chips::-webkit-scrollbar{height:6px}
+.chips::-webkit-scrollbar-thumb{background:#CFC6B2;border-radius:3px}
+button:focus-visible{outline:3px solid #D12B2B;outline-offset:2px}
+.esq{position:absolute;top:0}
+@media (min-width:1021px){.titulo{padding:0 210px;box-sizing:border-box}}
+@media (max-width:1020px){.esq{position:static;max-width:none !important;text-align:center !important;justify-content:center}.flecha{display:none}}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="background-color:#FBF7EE;background-image:radial-gradient(#E3DAC6 1.2px,transparent 1.2px);background-size:26px 26px;color:#2B2B2B;font-family:'Patrick Hand',system-ui,sans-serif;font-size:19px;line-height:1.3;overflow-x:hidden;padding:36px 0 56px">
+<div style="max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+
+<!-- ENCABEZADO + SELECTOR -->
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+<div style="font-family:'Bebas Neue',Impact,sans-serif;font-size:22px;letter-spacing:.14em;color:#6B5F52;margin-right:6px">Guía visual de tarot</div>
+<button type="button" onClick="{{goMayores}}" style="height:48px;padding:0 20px;box-sizing:border-box;border:2.5px solid #2B2B2B;border-radius:14px 18px 12px 16px;cursor:pointer;font-family:'Bebas Neue',Impact,sans-serif;font-size:24px;letter-spacing:.06em;background:{{tabMayBg}};color:{{tabMayFg}}">Arcanos Mayores · 22</button>
+<button type="button" onClick="{{goMenores}}" style="height:48px;padding:0 20px;box-sizing:border-box;border:2.5px solid #2B2B2B;border-radius:18px 12px 16px 14px;cursor:pointer;font-family:'Bebas Neue',Impact,sans-serif;font-size:24px;letter-spacing:.06em;background:{{tabMenBg}};color:{{tabMenFg}}">Arcanos Menores · 56</button>
+</div>
+<sc-if value="{{ isMinor }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{suitBtns}}" as="sb" hint-placeholder-count="4">
+<button type="button" aria-label="{{sb.label}}" onClick="{{sb.pick}}" style="height:48px;padding:0 18px;box-sizing:border-box;border:2.5px solid #2B2B2B;border-radius:16px 12px 18px 14px;cursor:pointer;font-family:'Bebas Neue',Impact,sans-serif;font-size:24px;letter-spacing:.06em;background:{{sb.bg}};color:{{sb.fg}}">{{sb.name}}</button>
+</sc-for>
+</div>
+</sc-if>
+<div class="chips" style="display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px">
+<sc-for list="{{chips}}" as="chip" hint-placeholder-count="22">
+<button type="button" aria-label="{{chip.label}}" onClick="{{chip.pick}}" style="flex:none;min-width:52px;height:48px;padding:0 14px;box-sizing:border-box;border:2.5px solid #2B2B2B;border-radius:14px 18px 12px 16px;cursor:pointer;font-family:'Bebas Neue',Impact,sans-serif;font-size:24px;letter-spacing:.04em;background:{{chip.bg}};color:{{chip.fg}}">{{chip.n}}</button>
+</sc-for>
+</div>
+</div>
+
+<!-- TITULO -->
+<div style="position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
+<div class="esq" style="left:0;max-width:210px;text-align:left;display:flex;gap:10px;align-items:flex-start;font-family:'Caveat',cursive;font-size:26px;line-height:1.1;color:#2B2B2B"><span>{{nota}}</span><svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true" style="flex:none;margin-top:4px"><polygon points="14,2 17.5,10.5 26,11 19.5,17 21.5,26 14,21 6.5,26 8.5,17 2,11 10.5,10.5" fill="none" stroke="#2B2B2B" stroke-width="1.8" stroke-linejoin="round"></polygon></svg></div>
+<div class="esq" style="right:0;max-width:170px;text-align:right;font-family:'Caveat',cursive;font-size:26px;line-height:1.1;color:#2B2B2B">Aquí también se aprende</div>
+<h1 class="titulo" style="margin:0;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(56px,10vw,136px);line-height:.92;letter-spacing:.01em;color:#D12B2B">{{nombre}}</h1>
+<svg viewBox="0 0 700 22" preserveAspectRatio="none" style="display:block;width:min(720px,92%);height:20px" aria-hidden="true"><path d="M4 9C120 3 300 13 696 6" fill="none" stroke="#D12B2B" stroke-width="4" stroke-linecap="round"></path><path d="M24 18C200 12 420 19 680 13" fill="none" stroke="#D12B2B" stroke-width="3" stroke-linecap="round"></path></svg>
+<div style="display:flex;align-items:center;gap:12px;font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(22px,3vw,34px);letter-spacing:.08em;color:#2B2B2B;margin-top:6px">
+<span>{{tipo}}</span>
+<svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><polygon points="14,2 17.5,10.5 26,11 19.5,17 21.5,26 14,21 6.5,26 8.5,17 2,11 10.5,10.5" fill="#F3C623" stroke="#2B2B2B" stroke-width="1.8" stroke-linejoin="round"></polygon></svg>
+<svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path d="M20 3a11 11 0 1 0 5 20A9 9 0 0 1 20 3z" fill="#F3C623" stroke="#2B2B2B" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+</div>
+</div>
+
+<!-- FICHA -->
+<div class="cols">
+
+<!-- COLUMNA IZQUIERDA 1 a 5 -->
+<div class="col">
+
+<div style="position:relative;border:2.5px solid #2B2B2B;border-radius:16px 22px 14px 20px;background:#FFFEFA;padding:16px 18px 16px 100px;min-height:96px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:4px">
+<div style="position:absolute;left:-10px;top:-12px;width:30px;height:30px;border-radius:50%;border:2px solid #2B2B2B;background:#FBF7EE;display:flex;align-items:center;justify-content:center;font-size:17px">1</div>
+<svg class="flecha" viewBox="0 0 40 24" width="40" height="24" aria-hidden="true" style="position:absolute;right:-38px;top:55%"><path d="M2 18C12 4 24 4 36 12" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round"></path><path d="M28 5l9 7-10 4" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<svg width="68" height="68" viewBox="0 0 68 68" style="position:absolute;left:16px;top:50%;margin-top:-34px" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#FFFEFA" stroke="#2B2B2B" stroke-width="2.5"></circle><circle cx="34" cy="34" r="27" fill="none" stroke="#2B2B2B" stroke-width="1"></circle><polygon points="34,18 38.1,28.3 49.2,29.1 40.7,36.2 43.4,46.9 34,41 24.6,46.9 27.3,36.2 18.8,29.1 29.9,28.3" fill="#F3C623" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round"></polygon></svg>
+<div style="align-self:flex-start;font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;line-height:1;letter-spacing:.03em;border-bottom:3px solid #D12B2B">Esencia</div>
+<div style="font-family:'Bebas Neue',Impact,sans-serif;font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:#2B2B2B">{{esencia}}</div>
+</div>
+
+<div style="position:relative;border:2.5px solid #2B2B2B;border-radius:18px 14px 20px 16px;background:#FFFEFA;padding:16px 18px 16px 100px;min-height:96px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:4px">
+<div style="position:absolute;left:-10px;top:-12px;width:30px;height:30px;border-radius:50%;border:2px solid #2B2B2B;background:#FBF7EE;display:flex;align-items:center;justify-content:center;font-size:17px">2</div>
+<svg class="flecha" viewBox="0 0 40 24" width="40" height="24" aria-hidden="true" style="position:absolute;right:-38px;top:55%"><path d="M2 18C12 4 24 4 36 12" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round"></path><path d="M28 5l9 7-10 4" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<svg width="68" height="68" viewBox="0 0 68 68" style="position:absolute;left:16px;top:50%;margin-top:-34px" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#FFFEFA" stroke="#2B2B2B" stroke-width="2.5"></circle><circle cx="34" cy="34" r="27" fill="none" stroke="#2B2B2B" stroke-width="1"></circle><path d="M20 24h28a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H35l-8 8v-8h-7a4 4 0 0 1-4-4V28a4 4 0 0 1 4-4z" transform="translate(-2 -4)" fill="#E24B4B" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round"></path></svg>
+<div style="align-self:flex-start;font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;line-height:1;letter-spacing:.03em;border-bottom:3px solid #D12B2B">Significado</div>
+<div style="font-size:19px;color:#2B2B2B">{{signif}}</div>
+</div>
+
+<div style="position:relative;border:2.5px solid #2B2B2B;border-radius:14px 20px 16px 22px;background:#FFFEFA;padding:16px 18px 16px 100px;min-height:96px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:4px">
+<div style="position:absolute;left:-10px;top:-12px;width:30px;height:30px;border-radius:50%;border:2px solid #2B2B2B;background:#FBF7EE;display:flex;align-items:center;justify-content:center;font-size:17px">3</div>
+<svg class="flecha" viewBox="0 0 40 24" width="40" height="24" aria-hidden="true" style="position:absolute;right:-38px;top:55%"><path d="M2 18C12 4 24 4 36 12" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round"></path><path d="M28 5l9 7-10 4" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<svg width="68" height="68" viewBox="0 0 68 68" style="position:absolute;left:16px;top:50%;margin-top:-34px" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#FFFEFA" stroke="#2B2B2B" stroke-width="2.5"></circle><circle cx="34" cy="34" r="27" fill="none" stroke="#2B2B2B" stroke-width="1"></circle><circle cx="34" cy="34" r="15" fill="#F3C623" stroke="#2B2B2B" stroke-width="2"></circle><path d="M34 22L40.5 42 23.5 29.5H44.5L27.5 42Z" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round"></path></svg>
+<div style="align-self:flex-start;font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;line-height:1;letter-spacing:.03em;border-bottom:3px solid #D12B2B">Símbolos</div>
+<div style="display:flex;flex-direction:column;gap:1px;font-size:18px">
+<sc-for list="{{simb}}" as="s" hint-placeholder-count="5"><div>• {{s.t}}</div></sc-for>
+</div>
+</div>
+
+<div style="position:relative;border:2.5px solid #2B2B2B;border-radius:20px 16px 14px 18px;background:#FFFEFA;padding:16px 18px 16px 100px;min-height:96px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:4px">
+<div style="position:absolute;left:-10px;top:-12px;width:30px;height:30px;border-radius:50%;border:2px solid #2B2B2B;background:#FBF7EE;display:flex;align-items:center;justify-content:center;font-size:17px">4</div>
+<svg class="flecha" viewBox="0 0 40 24" width="40" height="24" aria-hidden="true" style="position:absolute;right:-38px;top:55%"><path d="M2 18C12 4 24 4 36 12" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round"></path><path d="M28 5l9 7-10 4" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<svg width="68" height="68" viewBox="0 0 68 68" style="position:absolute;left:16px;top:50%;margin-top:-34px" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#FFFEFA" stroke="#2B2B2B" stroke-width="2.5"></circle><circle cx="34" cy="34" r="27" fill="none" stroke="#2B2B2B" stroke-width="1"></circle><g stroke="#2B2B2B" stroke-width="2.2" stroke-linecap="round"><line x1="34" y1="11" x2="34" y2="18"></line><line x1="34" y1="11" x2="34" y2="18" transform="rotate(45 34 34)"></line><line x1="34" y1="11" x2="34" y2="18" transform="rotate(90 34 34)"></line><line x1="34" y1="11" x2="34" y2="18" transform="rotate(135 34 34)"></line><line x1="34" y1="11" x2="34" y2="18" transform="rotate(180 34 34)"></line><line x1="34" y1="11" x2="34" y2="18" transform="rotate(225 34 34)"></line><line x1="34" y1="11" x2="34" y2="18" transform="rotate(270 34 34)"></line><line x1="34" y1="11" x2="34" y2="18" transform="rotate(315 34 34)"></line></g><circle cx="34" cy="34" r="10" fill="#F3C623" stroke="#2B2B2B" stroke-width="2"></circle></svg>
+<div style="align-self:flex-start;font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;line-height:1;letter-spacing:.03em;border-bottom:3px solid #D12B2B">Lado luz</div>
+<div style="display:flex;flex-direction:column;gap:1px;font-size:18px">
+<sc-for list="{{luz}}" as="l" hint-placeholder-count="4"><div>• {{l.t}}</div></sc-for>
+</div>
+</div>
+
+<div style="position:relative;border:2.5px solid #2B2B2B;border-radius:16px 18px 22px 14px;background:#FFFEFA;padding:16px 18px 16px 100px;min-height:96px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:4px">
+<div style="position:absolute;left:-10px;top:-12px;width:30px;height:30px;border-radius:50%;border:2px solid #2B2B2B;background:#FBF7EE;display:flex;align-items:center;justify-content:center;font-size:17px">5</div>
+<svg class="flecha" viewBox="0 0 40 24" width="40" height="24" aria-hidden="true" style="position:absolute;right:-38px;top:55%"><path d="M2 18C12 4 24 4 36 12" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"></path><path d="M28 5l9 7-10 4" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<svg width="68" height="68" viewBox="0 0 68 68" style="position:absolute;left:16px;top:50%;margin-top:-34px" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#FFFEFA" stroke="#2B2B2B" stroke-width="2.5"></circle><circle cx="34" cy="34" r="27" fill="none" stroke="#2B2B2B" stroke-width="1"></circle><path d="M22 38a7 7 0 0 1 1-13.9 9 9 0 0 1 17-1 7.5 7.5 0 0 1 3 14.9z" fill="#C9CCD6" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round"></path><path d="M26 44l-2 6M34 44l-2 6M42 44l-2 6" stroke="#3F72C9" stroke-width="2.4" stroke-linecap="round"></path></svg>
+<div style="align-self:flex-start;font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;line-height:1;letter-spacing:.03em;border-bottom:3px solid #D12B2B">Lado sombra</div>
+<div style="display:flex;flex-direction:column;gap:1px;font-size:18px">
+<sc-for list="{{sombra}}" as="o" hint-placeholder-count="4"><div>• {{o.t}}</div></sc-for>
+</div>
+</div>
+
+</div>
+
+<!-- CENTRO: LA CARTA -->
+<div class="col centro" style="align-items:center;text-align:center">
+<div style="position:relative;width:100%;max-width:380px;aspect-ratio:7 / 12;box-sizing:border-box;border:3px solid #2B2B2B;border-radius:6px;overflow:hidden;background:#F3C623">
+
+<sc-if value="{{ s0 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de El Loco">
+<rect width="210" height="360" fill="#F3C623"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="168" cy="64" r="24" fill="#FFFEFA"></circle>
+<polygon points="0,250 45,190 85,245 125,205 165,250 210,215 210,360 0,360" fill="#FFFEFA"></polygon>
+<polygon points="0,292 128,292 138,360 0,360" fill="#9A8F80"></polygon>
+<ellipse cx="46" cy="282" rx="15" ry="9" fill="#FFFEFA"></ellipse>
+<circle cx="64" cy="274" r="7" fill="#FFFEFA"></circle>
+<path d="M36 290v8M54 290v8"></path>
+<path d="M84 246l-4 46M104 246l8 40" stroke-width="6"></path>
+<polygon points="76,178 110,178 120,248 68,248" fill="#FFFEFA"></polygon>
+<path d="M72 200h42M70 222h48" stroke="#D12B2B"></path>
+<line x1="110" y1="186" x2="134" y2="152"></line>
+<circle cx="136" cy="148" r="6" fill="#FFFEFA"></circle>
+<line x1="72" y1="190" x2="40" y2="150"></line>
+<circle cx="36" cy="146" r="11" fill="#A5522B"></circle>
+<circle cx="94" cy="160" r="14" fill="#F2C9A0"></circle>
+<path d="M80 156q14-24 28 0z" fill="#D12B2B"></path>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de El Mago">
+<rect width="210" height="360" fill="#F3C623"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="88" cy="62" rx="15" ry="9"></ellipse>
+<ellipse cx="122" cy="62" rx="15" ry="9"></ellipse>
+<polygon points="78,132 132,132 142,246 68,246" fill="#D12B2B"></polygon>
+<polygon points="94,132 116,132 120,246 90,246" fill="#FFFEFA"></polygon>
+<path d="M92 186h26" stroke-width="4"></path>
+<circle cx="105" cy="108" r="16" fill="#F2C9A0"></circle>
+<path d="M90 100q15-16 30 0" fill="#A5522B"></path>
+<line x1="132" y1="146" x2="160" y2="104"></line>
+<line x1="160" y1="104" x2="168" y2="72" stroke-width="7"></line>
+<line x1="160" y1="104" x2="168" y2="72" stroke="#FFFEFA" stroke-width="3"></line>
+<line x1="80" y1="150" x2="54" y2="204"></line>
+<rect x="30" y="240" width="150" height="18" fill="#A5522B"></rect>
+<path d="M44 258v50M166 258v50"></path>
+<path d="M46 214h16c0 9-3 14-8 14s-8-5-8-14z" fill="#FFFEFA"></path>
+<line x1="86" y1="208" x2="86" y2="240"></line>
+<line x1="80" y1="216" x2="92" y2="216"></line>
+<line x1="124" y1="206" x2="124" y2="240"></line>
+<circle cx="152" cy="226" r="10" fill="#FFFEFA"></circle>
+<rect x="0" y="318" width="210" height="42" fill="#6BAF5B"></rect>
+<circle cx="30" cy="322" r="7" fill="#D12B2B"></circle>
+<circle cx="64" cy="330" r="7" fill="#FFFEFA"></circle>
+<circle cx="150" cy="328" r="7" fill="#D12B2B"></circle>
+<circle cx="184" cy="322" r="7" fill="#FFFEFA"></circle>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de La Sacerdotisa">
+<rect width="210" height="360" fill="#8EC5E8"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="46" y="60" width="118" height="300" fill="#D8A24A"></rect>
+<rect x="14" y="30" width="36" height="330" fill="#2B2B2B"></rect>
+<rect x="160" y="30" width="36" height="330" fill="#FFFEFA"></rect>
+<circle cx="64" cy="92" r="6" fill="#D12B2B"></circle>
+<circle cx="100" cy="84" r="6" fill="#D12B2B"></circle>
+<circle cx="142" cy="92" r="6" fill="#D12B2B"></circle>
+<circle cx="62" cy="300" r="6" fill="#D12B2B"></circle>
+<circle cx="150" cy="296" r="6" fill="#D12B2B"></circle>
+<polygon points="80,160 130,160 152,340 58,340" fill="#3F72C9"></polygon>
+<path d="M96 162l-8 178M114 162l8 178" stroke="#FFFEFA"></path>
+<circle cx="105" cy="138" r="15" fill="#F2C9A0"></circle>
+<path d="M89 112q-10-18 4-24M121 112q10-18-4-24"></path>
+<circle cx="105" cy="104" r="9" fill="#FFFEFA"></circle>
+<rect x="90" y="232" width="30" height="38" fill="#FFFEFA"></rect>
+<path d="M96 242h18M96 250h18M96 258h12"></path>
+<path d="M70 322a15 15 0 1 0 0 30a12 12 0 0 1 0-30z" fill="#FFFEFA"></path>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de La Emperatriz">
+<rect width="210" height="360" fill="#F3C623"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="30" cy="236" r="26" fill="#6BAF5B"></circle>
+<circle cx="72" cy="226" r="24" fill="#6BAF5B"></circle>
+<path d="M150 360c0-60 30-80 60-90v90z" fill="#8EC5E8"></path>
+<rect x="0" y="300" width="210" height="60" fill="#E9B22A"></rect>
+<path d="M20 300v-18M44 300v-16M68 300v-18M92 300v-14M116 300v-18M140 300v-16M164 300v-18"></path>
+<rect x="54" y="262" width="102" height="26" rx="8" fill="#D12B2B"></rect>
+<path d="M40 252c-12-8-16-20-8-24 6-3 10 2 10 6 0-4 5-9 11-6 8 4 4 16-13 24z" fill="#D12B2B"></path>
+<polygon points="78,122 132,122 150,272 60,272" fill="#FFFEFA"></polygon>
+<circle cx="96" cy="190" r="4" fill="#D12B2B"></circle>
+<circle cx="118" cy="214" r="4" fill="#D12B2B"></circle>
+<circle cx="100" cy="240" r="4" fill="#D12B2B"></circle>
+<circle cx="105" cy="98" r="15" fill="#F2C9A0"></circle>
+<path d="M90 94q15-20 30 0" fill="#E9B22A"></path>
+<circle cx="92" cy="70" r="4" fill="#FFFEFA"></circle>
+<circle cx="105" cy="64" r="4" fill="#FFFEFA"></circle>
+<circle cx="118" cy="70" r="4" fill="#FFFEFA"></circle>
+<line x1="150" y1="150" x2="168" y2="262"></line>
+<circle cx="148" cy="144" r="7" fill="#FFFEFA"></circle>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s4 }}" hint-placeholder-val="{{ true }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de El Emperador">
+<rect width="210" height="360" fill="#F3C623"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<polygon points="0,210 50,120 100,200 150,130 210,215 210,360 0,360" fill="#D12B2B"></polygon>
+<rect x="46" y="150" width="118" height="200" fill="#9A8F80"></rect>
+<circle cx="46" cy="190" r="14" fill="#FFFEFA"></circle>
+<circle cx="164" cy="190" r="14" fill="#FFFEFA"></circle>
+<path d="M36 184q-14-4-10-16M174 184q14-4 10-16"></path>
+<polygon points="80,170 130,170 146,300 64,300" fill="#D12B2B"></polygon>
+<rect x="82" y="290" width="46" height="52" fill="#B9BCC6"></rect>
+<circle cx="105" cy="128" r="15" fill="#F2C9A0"></circle>
+<path d="M92 134q13 28 26 0z" fill="#FFFEFA"></path>
+<polygon points="88,116 92,98 99,110 105,94 111,110 118,98 122,116" fill="#F3C623"></polygon>
+<line x1="152" y1="176" x2="152" y2="300"></line>
+<ellipse cx="152" cy="166" rx="7" ry="9" fill="#F3C623"></ellipse>
+<line x1="142" y1="190" x2="162" y2="190"></line>
+<line x1="82" y1="184" x2="62" y2="216"></line>
+<circle cx="62" cy="222" r="9" fill="#F3C623"></circle>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de El Hierofante">
+<rect width="210" height="360" fill="#F3C623"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="16" y="30" width="34" height="320" fill="#9A8F80"></rect>
+<rect x="160" y="30" width="34" height="320" fill="#9A8F80"></rect>
+<polygon points="78,140 132,140 150,270 60,270" fill="#D12B2B"></polygon>
+<polygon points="96,140 114,140 118,270 92,270" fill="#FFFEFA"></polygon>
+<circle cx="105" cy="116" r="15" fill="#F2C9A0"></circle>
+<path d="M92 122q13 24 26 0z" fill="#FFFEFA"></path>
+<polygon points="90,104 94,60 116,60 120,104" fill="#F3C623"></polygon>
+<path d="M92 90h26M93 76h24"></path>
+<line x1="154" y1="80" x2="154" y2="280"></line>
+<line x1="142" y1="96" x2="166" y2="96"></line>
+<line x1="145" y1="112" x2="163" y2="112"></line>
+<line x1="148" y1="128" x2="160" y2="128"></line>
+<line x1="82" y1="166" x2="62" y2="146"></line>
+<circle cx="60" cy="144" r="6" fill="#F2C9A0"></circle>
+<circle cx="68" cy="306" r="9" fill="#F2C9A0"></circle>
+<polygon points="56,316 80,316 84,350 52,350" fill="#FFFEFA"></polygon>
+<circle cx="142" cy="306" r="9" fill="#F2C9A0"></circle>
+<polygon points="130,316 154,316 158,350 126,350" fill="#D12B2B"></polygon>
+<path d="M92 322l26 24M118 322l-26 24" stroke="#E9B22A" stroke-width="5"></path>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s6 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de Los Enamorados">
+<rect width="210" height="360" fill="#8EC5E8"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="105" cy="38" r="20" fill="#F3C623"></circle>
+<polygon points="85,92 30,70 40,120 86,126" fill="#D12B2B"></polygon>
+<polygon points="125,92 180,70 170,120 124,126" fill="#D12B2B"></polygon>
+<polygon points="86,108 124,108 136,176 74,176" fill="#7B5AB5"></polygon>
+<circle cx="105" cy="88" r="14" fill="#F2C9A0"></circle>
+<path d="M91 84q14-18 28 0" fill="#E9B22A"></path>
+<line x1="86" y1="124" x2="56" y2="150"></line>
+<line x1="124" y1="124" x2="154" y2="150"></line>
+<polygon points="66,270 105,196 144,270" fill="#D12B2B"></polygon>
+<rect x="0" y="322" width="210" height="38" fill="#6BAF5B"></rect>
+<line x1="20" y1="322" x2="20" y2="236"></line>
+<circle cx="20" cy="222" r="22" fill="#6BAF5B"></circle>
+<circle cx="184" cy="226" r="24" fill="#6BAF5B"></circle>
+<circle cx="176" cy="220" r="4" fill="#D12B2B"></circle>
+<circle cx="192" cy="232" r="4" fill="#D12B2B"></circle>
+<circle cx="58" cy="240" r="11" fill="#F2C9A0"></circle>
+<polygon points="46,252 70,252 74,322 42,322" fill="#F2C9A0"></polygon>
+<circle cx="152" cy="240" r="11" fill="#F2C9A0"></circle>
+<path d="M142 236q-8 24-2 44" stroke="#E9B22A" stroke-width="5"></path>
+<polygon points="140,252 164,252 170,322 136,322" fill="#F2C9A0"></polygon>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s7 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de El Carro">
+<rect width="210" height="360" fill="#3F72C9"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="210" width="210" height="60" fill="#D8A24A"></rect>
+<rect x="14" y="184" width="26" height="30" fill="#D8A24A"></rect>
+<rect x="168" y="190" width="26" height="30" fill="#D8A24A"></rect>
+<rect x="0" y="268" width="210" height="22" fill="#8EC5E8"></rect>
+<polygon points="50,70 160,70 170,110 40,110" fill="#1F3A7A"></polygon>
+<path d="M56 110v80M154 110v80"></path>
+<circle cx="80" cy="90" r="3" fill="#F3C623"></circle>
+<circle cx="105" cy="86" r="3" fill="#F3C623"></circle>
+<circle cx="130" cy="90" r="3" fill="#F3C623"></circle>
+<polygon points="82,156 128,156 126,230 84,230" fill="#B9BCC6"></polygon>
+<path d="M82 196h46"></path>
+<circle cx="105" cy="140" r="14" fill="#F2C9A0"></circle>
+<polygon points="92,130 96,116 105,126 114,116 118,130" fill="#F3C623"></polygon>
+<rect x="60" y="226" width="90" height="60" fill="#9A8F80"></rect>
+<circle cx="105" cy="254" r="11" fill="#F3C623"></circle>
+<path d="M80 254h14M116 254h14"></path>
+<ellipse cx="42" cy="322" rx="30" ry="16" fill="#FFFEFA"></ellipse>
+<circle cx="64" cy="302" r="10" fill="#FFFEFA"></circle>
+<ellipse cx="168" cy="322" rx="30" ry="16" fill="#2B2B2B"></ellipse>
+<circle cx="146" cy="302" r="10" fill="#2B2B2B"></circle>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s8 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de La Fuerza">
+<rect width="210" height="360" fill="#F3C623"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<polygon points="0,230 60,170 120,230 210,185 210,360 0,360" fill="#3F72C9"></polygon>
+<ellipse cx="90" cy="60" rx="13" ry="8"></ellipse>
+<ellipse cx="118" cy="60" rx="13" ry="8"></ellipse>
+<polygon points="80,126 130,126 150,300 60,300" fill="#FFFEFA"></polygon>
+<line x1="96" y1="160" x2="88" y2="296"></line>
+<circle cx="105" cy="102" r="14" fill="#F2C9A0"></circle>
+<path d="M90 96q15-18 30 0" fill="#A5522B"></path>
+<path d="M86 90q19-14 38 0" stroke="#6BAF5B" stroke-width="5"></path>
+<circle cx="96" cy="82" r="3" fill="#D12B2B"></circle>
+<circle cx="114" cy="82" r="3" fill="#D12B2B"></circle>
+<ellipse cx="142" cy="326" rx="40" ry="20" fill="#E9A22A"></ellipse>
+<path d="M180 322q22-10 16-34"></path>
+<circle cx="86" cy="312" r="22" fill="#D87A2A"></circle>
+<circle cx="86" cy="312" r="13" fill="#E9B22A"></circle>
+<circle cx="81" cy="310" r="2" fill="#2B2B2B"></circle>
+<circle cx="92" cy="310" r="2" fill="#2B2B2B"></circle>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s9 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de El Ermitaño">
+<rect width="210" height="360" fill="#C9CCD6"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<polygon points="0,360 0,280 50,250 105,205 160,250 210,270 210,360" fill="#FFFEFA"></polygon>
+<polygon points="78,134 132,134 146,300 64,300" fill="#9A8F80"></polygon>
+<path d="M88 126q-2-34 17-34t17 34" fill="#9A8F80"></path>
+<circle cx="105" cy="118" r="14" fill="#F2C9A0"></circle>
+<path d="M94 126q11 30 22 0z" fill="#FFFEFA"></path>
+<line x1="58" y1="150" x2="56" y2="312"></line>
+<line x1="126" y1="160" x2="152" y2="196"></line>
+<rect x="140" y="194" width="24" height="32" fill="#F3C623"></rect>
+<polygon points="152,201 155,210 164,210 157,215 160,223 152,218 144,223 147,215 140,210 149,210" fill="#FFFEFA" stroke-width="1.5"></polygon>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s10 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de La Rueda de la Fortuna">
+<rect width="210" height="360" fill="#3F72C9"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="52" cy="66" r="14" fill="#FFFEFA"></circle>
+<circle cx="72" cy="70" r="11" fill="#FFFEFA"></circle>
+<circle cx="168" cy="300" r="14" fill="#FFFEFA"></circle>
+<circle cx="105" cy="196" r="72" fill="#F3C623"></circle>
+<circle cx="105" cy="196" r="40" fill="#FFFEFA"></circle>
+<path d="M105 124v144M33 196h144M54 145l102 102M156 145L54 247"></path>
+<circle cx="105" cy="196" r="12" fill="#D12B2B"></circle>
+<text x="105" y="122" text-anchor="middle" font-family="Bebas Neue, Impact, sans-serif" font-size="22" fill="#2B2B2B" stroke="none">T</text>
+<text x="174" y="204" text-anchor="middle" font-family="Bebas Neue, Impact, sans-serif" font-size="22" fill="#2B2B2B" stroke="none">A</text>
+<text x="105" y="286" text-anchor="middle" font-family="Bebas Neue, Impact, sans-serif" font-size="22" fill="#2B2B2B" stroke="none">R</text>
+<text x="36" y="204" text-anchor="middle" font-family="Bebas Neue, Impact, sans-serif" font-size="22" fill="#2B2B2B" stroke="none">O</text>
+<ellipse cx="105" cy="108" rx="22" ry="10" fill="#FFFEFA"></ellipse>
+<circle cx="105" cy="90" r="10" fill="#F2C9A0"></circle>
+<ellipse cx="166" cy="276" rx="10" ry="14" fill="#D12B2B"></ellipse>
+<circle cx="166" cy="258" r="8" fill="#9A8F80"></circle>
+<path d="M42 250q-14 16 0 30t0 30" stroke="#6BAF5B" stroke-width="7"></path>
+<circle cx="22" cy="24" r="10" fill="#FFFEFA"></circle>
+<path d="M12 24l-10-6M32 24l10-6"></path>
+<circle cx="188" cy="24" r="10" fill="#FFFEFA"></circle>
+<path d="M178 24l-10-6M198 24l10-6"></path>
+<circle cx="22" cy="336" r="10" fill="#FFFEFA"></circle>
+<path d="M12 336l-10-6M32 336l10-6"></path>
+<circle cx="188" cy="336" r="10" fill="#FFFEFA"></circle>
+<path d="M178 336l-10-6M198 336l10-6"></path>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s11 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de La Justicia">
+<rect width="210" height="360" fill="#F3C623"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="8" y="30" width="34" height="320" fill="#9A8F80"></rect>
+<rect x="168" y="30" width="34" height="320" fill="#9A8F80"></rect>
+<rect x="42" y="50" width="126" height="310" fill="#7B5AB5"></rect>
+<polygon points="78,142 132,142 150,330 60,330" fill="#D12B2B"></polygon>
+<path d="M96 210h18"></path>
+<circle cx="105" cy="120" r="15" fill="#F2C9A0"></circle>
+<polygon points="88,108 92,90 99,102 105,88 111,102 118,90 122,108" fill="#F3C623"></polygon>
+<line x1="152" y1="170" x2="152" y2="56" stroke-width="7"></line>
+<line x1="152" y1="170" x2="152" y2="56" stroke="#FFFEFA" stroke-width="3"></line>
+<line x1="140" y1="170" x2="164" y2="170"></line>
+<line x1="130" y1="156" x2="150" y2="170"></line>
+<line x1="82" y1="156" x2="60" y2="182"></line>
+<line x1="30" y1="182" x2="84" y2="182"></line>
+<path d="M30 182l-8 24h26z" fill="#F3C623"></path>
+<path d="M84 182l-8 24h26z" fill="#F3C623"></path>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s12 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de El Colgado">
+<rect width="210" height="360" fill="#8EC5E8"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="26" y="40" width="24" height="320" fill="#6BAF5B"></rect>
+<rect x="160" y="40" width="24" height="320" fill="#6BAF5B"></rect>
+<rect x="26" y="34" width="158" height="22" fill="#6BAF5B"></rect>
+<line x1="105" y1="56" x2="105" y2="104"></line>
+<polygon points="96,104 114,104 120,170 90,170" fill="#3F72C9"></polygon>
+<path d="M112 140l22-14-26-8"></path>
+<polygon points="90,170 120,170 124,236 86,236" fill="#D12B2B"></polygon>
+<circle cx="105" cy="256" r="14" fill="#F2C9A0"></circle>
+<path d="M92 262q13 8 26 0"></path>
+<circle cx="105" cy="256" r="24" stroke="#F3C623" stroke-width="5"></circle>
+<rect x="0" y="330" width="210" height="30" fill="#6BAF5B"></rect>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s13 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de La Muerte">
+<rect width="210" height="360" fill="#F3C623"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="105" cy="226" r="26" fill="#FFFEFA"></circle>
+<rect x="64" y="196" width="20" height="50" fill="#9A8F80"></rect>
+<rect x="126" y="196" width="20" height="50" fill="#9A8F80"></rect>
+<rect x="0" y="240" width="210" height="30" fill="#3F72C9"></rect>
+<ellipse cx="108" cy="300" rx="52" ry="26" fill="#FFFEFA"></ellipse>
+<path d="M62 290q-12-30 6-56l16 10q-12 20-2 46z" fill="#FFFEFA"></path>
+<path d="M70 322v30M92 326v26M128 326v26M148 320v32"></path>
+<polygon points="88,172 124,172 128,262 84,262" fill="#2B2B2B"></polygon>
+<circle cx="106" cy="154" r="13" fill="#FFFEFA"></circle>
+<circle cx="101" cy="152" r="2" fill="#2B2B2B"></circle>
+<circle cx="111" cy="152" r="2" fill="#2B2B2B"></circle>
+<path d="M104 142q-6-16 8-18" stroke="#D12B2B" stroke-width="5"></path>
+<line x1="132" y1="190" x2="132" y2="96"></line>
+<polygon points="132,100 184,108 132,146" fill="#2B2B2B"></polygon>
+<circle cx="154" cy="118" r="7" fill="#FFFEFA"></circle>
+<ellipse cx="36" cy="334" rx="22" ry="8" fill="#D12B2B"></ellipse>
+<polygon points="20,326 24,314 30,322 36,312 42,322 48,314 52,326" fill="#F3C623"></polygon>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s14 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de La Templanza">
+<rect width="210" height="360" fill="#F3C623"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<polygon points="0,300 60,230 105,160 150,230 210,300 210,360 0,360" fill="#6BAF5B"></polygon>
+<polygon points="60,230 105,160 150,230" fill="#FFFEFA"></polygon>
+<polygon points="70,360 100,236 110,236 140,360" fill="#E9B22A"></polygon>
+<polygon points="98,200 102,184 105,194 108,184 112,200" fill="#F3C623"></polygon>
+<ellipse cx="62" cy="332" rx="44" ry="14" fill="#8EC5E8"></ellipse>
+<polygon points="80,110 28,80 40,170 84,150" fill="#D12B2B"></polygon>
+<polygon points="130,110 182,80 170,170 126,150" fill="#D12B2B"></polygon>
+<polygon points="84,116 126,116 134,300 76,300" fill="#FFFEFA"></polygon>
+<polygon points="98,150 112,150 105,166" fill="#F3C623"></polygon>
+<circle cx="105" cy="94" r="14" fill="#F2C9A0"></circle>
+<path d="M90 90q15-18 30 0" fill="#E9B22A"></path>
+<line x1="86" y1="144" x2="64" y2="204"></line>
+<line x1="124" y1="144" x2="140" y2="232"></line>
+<path d="M52 196h22c0 14-5 22-11 22s-11-8-11-22z" fill="#F3C623"></path>
+<path d="M130 238h22c0 14-5 22-11 22s-11-8-11-22z" fill="#F3C623"></path>
+<path d="M70 216q30-8 62 24" stroke="#3F72C9" stroke-width="3"></path>
+<path d="M170 300v50" stroke="#6BAF5B"></path>
+<polygon points="170,288 162,308 178,308" fill="#7B5AB5"></polygon>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s15 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de El Diablo">
+<rect width="210" height="360" fill="#3A3568"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<polygon points="82,92 20,60 30,160 84,140" fill="#7B5AB5"></polygon>
+<polygon points="128,92 190,60 180,160 126,140" fill="#7B5AB5"></polygon>
+<rect x="52" y="226" width="106" height="48" fill="#9A8F80"></rect>
+<polygon points="82,128 128,128 136,226 74,226" fill="#C46A2B"></polygon>
+<circle cx="105" cy="100" r="22" fill="#C46A2B"></circle>
+<polygon points="88,84 82,52 100,78" fill="#F3C623"></polygon>
+<polygon points="122,84 128,52 110,78" fill="#F3C623"></polygon>
+<polygon points="98,82 112,82 105,94" fill="#F3C623"></polygon>
+<circle cx="97" cy="102" r="3" fill="#FFFEFA"></circle>
+<circle cx="113" cy="102" r="3" fill="#FFFEFA"></circle>
+<line x1="130" y1="150" x2="152" y2="170"></line>
+<line x1="152" y1="170" x2="160" y2="120"></line>
+<path d="M160 120q-12-14 0-26q12 12 0 26z" fill="#F3C623"></path>
+<line x1="80" y1="150" x2="62" y2="190"></line>
+<path d="M62 304l18-30M148 304l-18-30" stroke="#FFFEFA" stroke-width="3"></path>
+<circle cx="62" cy="310" r="9" fill="#F2C9A0"></circle>
+<polygon points="50,320 74,320 78,356 46,356" fill="#F2C9A0"></polygon>
+<circle cx="148" cy="310" r="9" fill="#F2C9A0"></circle>
+<polygon points="136,320 160,320 164,356 132,356" fill="#F2C9A0"></polygon>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s16 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de La Torre">
+<rect width="210" height="360" fill="#3A3568"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<polygon points="196,0 150,70 172,74 126,140 142,142 118,176 190,62 168,58" fill="#F3C623"></polygon>
+<polygon points="40,360 60,290 150,290 170,360" fill="#9A8F80"></polygon>
+<rect x="72" y="130" width="66" height="162" fill="#B9BCC6"></rect>
+<rect x="92" y="160" width="14" height="22" fill="#F3C623"></rect>
+<rect x="92" y="210" width="14" height="22" fill="#F3C623"></rect>
+<rect x="116" y="186" width="14" height="22" fill="#F3C623"></rect>
+<polygon points="92,160 98,142 106,160" fill="#E98B2A"></polygon>
+<polygon points="116,186 122,168 130,186" fill="#E98B2A"></polygon>
+<polygon points="66,112 72,88 90,102 104,82 118,102 136,88 140,112" fill="#F3C623" transform="rotate(-14 105 100)"></polygon>
+<circle cx="38" cy="196" r="8" fill="#F2C9A0"></circle>
+<polygon points="30,206 46,206 40,244 26,240" fill="#D12B2B"></polygon>
+<circle cx="172" cy="236" r="8" fill="#F2C9A0"></circle>
+<polygon points="164,246 180,246 186,282 170,280" fill="#3F72C9"></polygon>
+<circle cx="30" cy="120" r="3" fill="#F3C623"></circle>
+<circle cx="60" cy="60" r="3" fill="#F3C623"></circle>
+<circle cx="180" cy="150" r="3" fill="#F3C623"></circle>
+<circle cx="160" cy="200" r="3" fill="#F3C623"></circle>
+<circle cx="20" cy="260" r="3" fill="#F3C623"></circle>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s17 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de La Estrella">
+<rect width="210" height="360" fill="#3F72C9"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<polygon points="105,34 114,62 144,62 120,80 129,108 105,92 81,108 90,80 66,62 96,62" fill="#F3C623"></polygon>
+<circle cx="48" cy="50" r="5" fill="#F3C623"></circle>
+<circle cx="166" cy="50" r="5" fill="#F3C623"></circle>
+<circle cx="34" cy="100" r="5" fill="#F3C623"></circle>
+<circle cx="176" cy="100" r="5" fill="#F3C623"></circle>
+<circle cx="52" cy="140" r="5" fill="#F3C623"></circle>
+<circle cx="158" cy="140" r="5" fill="#F3C623"></circle>
+<circle cx="105" cy="130" r="5" fill="#F3C623"></circle>
+<rect x="0" y="310" width="210" height="50" fill="#6BAF5B"></rect>
+<ellipse cx="116" cy="312" rx="72" ry="16" fill="#8EC5E8"></ellipse>
+<path d="M96 190q-24 40-4 80" stroke="#E9B22A" stroke-width="10"></path>
+<circle cx="102" cy="190" r="13" fill="#F2C9A0"></circle>
+<polygon points="88,204 118,204 124,262 84,262" fill="#F2C9A0"></polygon>
+<path d="M90 262l-14 40M120 262l20 36"></path>
+<line x1="88" y1="216" x2="64" y2="248"></line>
+<rect x="52" y="246" width="20" height="16" fill="#E98B2A"></rect>
+<path d="M58 264q-6 24-12 44" stroke="#8EC5E8" stroke-width="3"></path>
+<line x1="118" y1="216" x2="150" y2="248"></line>
+<rect x="142" y="248" width="20" height="16" fill="#E98B2A"></rect>
+<path d="M152 266v40" stroke="#8EC5E8" stroke-width="3"></path>
+<line x1="184" y1="310" x2="184" y2="238"></line>
+<circle cx="184" cy="224" r="16" fill="#4E9A4E"></circle>
+<ellipse cx="184" cy="214" rx="8" ry="5" fill="#FFFEFA"></ellipse>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s18 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de La Luna">
+<rect width="210" height="360" fill="#3A3568"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="105" cy="74" r="40" fill="#F3C623"></circle>
+<circle cx="105" cy="74" r="26" fill="#FFFEFA"></circle>
+<path d="M112 54a22 22 0 1 0 0 40a16 18 0 0 1 0-40z" fill="#F3C623"></path>
+<path d="M105 22v-10M148 42l8-6M62 42l-8-6M156 74h12M54 74H42" stroke="#F3C623"></path>
+<rect x="12" y="180" width="38" height="100" fill="#B9BCC6"></rect>
+<polygon points="12,180 31,160 50,180" fill="#9A8F80"></polygon>
+<rect x="160" y="180" width="38" height="100" fill="#B9BCC6"></rect>
+<polygon points="160,180 179,160 198,180" fill="#9A8F80"></polygon>
+<polygon points="98,200 112,200 140,360 70,360" fill="#E9B22A"></polygon>
+<ellipse cx="62" cy="300" rx="16" ry="10" fill="#B9BCC6"></ellipse>
+<circle cx="80" cy="290" r="8" fill="#B9BCC6"></circle>
+<path d="M76 282l-3-8M52 308v10M70 308v10"></path>
+<ellipse cx="148" cy="300" rx="16" ry="10" fill="#9A8F80"></ellipse>
+<circle cx="130" cy="290" r="8" fill="#9A8F80"></circle>
+<path d="M134 282l3-8M138 308v10M156 308v10"></path>
+<ellipse cx="105" cy="336" rx="60" ry="16" fill="#3F72C9"></ellipse>
+<ellipse cx="105" cy="330" rx="10" ry="7" fill="#D12B2B"></ellipse>
+<path d="M95 326l-6-8M115 326l6-8"></path>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s19 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de El Sol">
+<rect width="210" height="360" fill="#8EC5E8"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M105 16v10M105 108v-10M59 62h10M151 62h-10M72 29l7 7M138 29l-7 7M72 95l7-7M138 95l-7-7"></path>
+<circle cx="105" cy="62" r="34" fill="#F3C623"></circle>
+<circle cx="94" cy="56" r="3" fill="#2B2B2B"></circle>
+<circle cx="116" cy="56" r="3" fill="#2B2B2B"></circle>
+<path d="M92 74q13 10 26 0"></path>
+<rect x="0" y="150" width="210" height="90" fill="#B9BCC6"></rect>
+<path d="M0 172h210M0 196h210M0 220h210M40 150v22M110 150v22M170 150v22M70 172v24M140 172v24M30 196v24M100 196v24M170 196v24"></path>
+<circle cx="26" cy="140" r="14" fill="#F3C623"></circle>
+<circle cx="26" cy="140" r="5" fill="#A5522B"></circle>
+<circle cx="72" cy="140" r="14" fill="#F3C623"></circle>
+<circle cx="72" cy="140" r="5" fill="#A5522B"></circle>
+<circle cx="140" cy="140" r="14" fill="#F3C623"></circle>
+<circle cx="140" cy="140" r="5" fill="#A5522B"></circle>
+<circle cx="184" cy="140" r="14" fill="#F3C623"></circle>
+<circle cx="184" cy="140" r="5" fill="#A5522B"></circle>
+<ellipse cx="105" cy="290" rx="50" ry="26" fill="#FFFEFA"></ellipse>
+<path d="M62 282q-8-34 10-56l14 6q-10 22-4 46z" fill="#FFFEFA"></path>
+<path d="M70 308v40M92 312v36M126 312v36M146 306v42"></path>
+<line x1="98" y1="250" x2="66" y2="238"></line>
+<line x1="118" y1="250" x2="150" y2="236"></line>
+<polygon points="98,244 118,244 122,274 94,274" fill="#F2C9A0"></polygon>
+<circle cx="108" cy="232" r="12" fill="#F2C9A0"></circle>
+<path d="M98 228q10-14 22-2" fill="#E9B22A"></path>
+<line x1="150" y1="236" x2="150" y2="156"></line>
+<polygon points="150,156 196,166 150,198" fill="#D12B2B"></polygon>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s20 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de El Juicio">
+<rect width="210" height="360" fill="#8EC5E8"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="30" cy="84" r="24" fill="#FFFEFA"></circle>
+<circle cx="56" cy="92" r="18" fill="#FFFEFA"></circle>
+<circle cx="176" cy="60" r="22" fill="#FFFEFA"></circle>
+<polygon points="84,70 40,50 50,110 86,104" fill="#FFFEFA"></polygon>
+<polygon points="126,70 170,50 160,110 124,104" fill="#FFFEFA"></polygon>
+<polygon points="88,84 122,84 130,140 80,140" fill="#3F72C9"></polygon>
+<circle cx="105" cy="68" r="13" fill="#F2C9A0"></circle>
+<path d="M92 64q13-18 26 0" fill="#E9B22A"></path>
+<line x1="118" y1="100" x2="168" y2="68"></line>
+<polygon points="168,68 190,48 196,76" fill="#F3C623"></polygon>
+<rect x="150" y="80" width="30" height="24" fill="#FFFEFA"></rect>
+<path d="M165 82v20M155 92h20" stroke="#D12B2B"></path>
+<path d="M105 150v30M70 150l-20 24M140 150l20 24" stroke="#FFFEFA" stroke-width="3"></path>
+<polygon points="0,250 50,200 100,250 150,210 210,250 210,360 0,360" fill="#FFFEFA"></polygon>
+<rect x="0" y="270" width="210" height="90" fill="#3F72C9"></rect>
+<rect x="14" y="316" width="60" height="30" fill="#B9BCC6"></rect>
+<rect x="136" y="316" width="60" height="30" fill="#B9BCC6"></rect>
+<rect x="76" y="326" width="58" height="26" fill="#B9BCC6"></rect>
+<circle cx="44" cy="284" r="8" fill="#F2C9A0"></circle>
+<polygon points="38,292 50,292 50,318 38,318" fill="#F2C9A0"></polygon>
+<path d="M38 296l-12-18M50 296l12-18"></path>
+<circle cx="105" cy="294" r="8" fill="#F2C9A0"></circle>
+<polygon points="99,302 111,302 111,326 99,326" fill="#F2C9A0"></polygon>
+<path d="M99 306l-12-18M111 306l12-18"></path>
+<circle cx="166" cy="284" r="8" fill="#F2C9A0"></circle>
+<polygon points="160,292 172,292 172,318 160,318" fill="#F2C9A0"></polygon>
+<path d="M160 296l-12-18M172 296l12-18"></path>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ s21 }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="display:block;width:100%;height:100%" role="img" aria-label="Ilustración de El Mundo">
+<rect width="210" height="360" fill="#F3C623"></rect>
+<g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="105" cy="186" rx="68" ry="112" stroke="#6BAF5B" stroke-width="14"></ellipse>
+<ellipse cx="105" cy="186" rx="75" ry="119"></ellipse>
+<ellipse cx="105" cy="186" rx="61" ry="105"></ellipse>
+<rect x="85" y="64" width="40" height="14" fill="#D12B2B"></rect>
+<rect x="85" y="294" width="40" height="14" fill="#D12B2B"></rect>
+<path d="M88 150q20 20 38 6q-6 30-20 56" stroke="#7B5AB5" stroke-width="8"></path>
+<polygon points="92,144 118,144 124,214 98,226 86,200" fill="#F2C9A0"></polygon>
+<circle cx="105" cy="130" r="13" fill="#F2C9A0"></circle>
+<path d="M92 126q13-18 26 0" fill="#E9B22A"></path>
+<path d="M100 226l-6 46M112 214l22 40"></path>
+<line x1="94" y1="154" x2="70" y2="150"></line>
+<line x1="70" y1="150" x2="54" y2="108" stroke-width="5"></line>
+<line x1="118" y1="154" x2="138" y2="246"></line>
+<line x1="138" y1="246" x2="158" y2="286" stroke-width="5"></line>
+<circle cx="26" cy="38" r="14" fill="#F2C9A0"></circle>
+<circle cx="184" cy="38" r="14" fill="#3F72C9"></circle>
+<circle cx="26" cy="322" r="14" fill="#E98B2A"></circle>
+<circle cx="184" cy="322" r="14" fill="#C46A2B"></circle>
+</g>
+</svg>
+</sc-if>
+
+<sc-if value="{{ isMinor }}" hint-placeholder-val="{{ false }}">
+<div role="img" aria-label="{{nombre}}" style="position:absolute;inset:0;background:{{bg}}"></div>
+<div style="position:absolute;inset:9px;border:2px solid #2B2B2B;border-radius:4px"></div>
+
+<sc-if value="{{ isAce }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M44 56q-4-26 22-26q8-18 36-14q22-6 34 12q30-4 32 24q6 14-8 22H54q-18-4-10-18z" fill="#FFFEFA"/><path d="M92 76V142H118V76" fill="#F2C9A0"/><path d="M88 120h34"/></g></svg>
+</sc-if>
+
+<sc-if value="{{ fSota }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="316" width="186" height="32" fill="#5A9A5A"/><path d="M90 250v62M120 250v62"/><path d="M78 312h20M112 312h20" stroke-width="5"/><path d="M82 130L128 130L136 252L74 252Z" fill="{{acc}}"/><path d="M76 204h58"/><line x1="128" y1="148" x2="150" y2="176"/><line x1="84" y1="148" x2="66" y2="196"/><circle cx="105" cy="108" r="17" fill="#F2C9A0"/><circle cx="99" cy="106" r="1.8" fill="#2B2B2B"/><circle cx="111" cy="106" r="1.8" fill="#2B2B2B"/><path d="M86 102Q105 66 124 102Z" fill="{{acc}}"/><path d="M120 88Q140 70 150 82"/></g></svg>
+</sc-if>
+
+<sc-if value="{{ fCab }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="320" width="186" height="28" fill="#5A9A5A"/><path d="M168 256q22 6 20 40" stroke-width="5"/><ellipse cx="108" cy="262" rx="62" ry="30" fill="#FFFEFA"/><path d="M82 246L64 198L46 188L26 208L38 224L66 216L88 258Z" fill="#FFFEFA"/><path d="M58 192L62 176L70 192"/><circle cx="52" cy="202" r="2" fill="#2B2B2B"/><path d="M62 200Q72 226 86 238"/><path d="M62 284v36M88 290v30M128 290v30M152 282v38"/><path d="M92 152H126L130 238H88Z" fill="{{acc}}"/><line x1="126" y1="166" x2="152" y2="190"/><circle cx="109" cy="132" r="14" fill="#F2C9A0"/><path d="M95 128Q109 102 123 128Z" fill="#C9CCD6"/><path d="M118 110Q134 92 140 108"/></g></svg>
+</sc-if>
+
+<sc-if value="{{ fReina }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M56 316V112Q56 66 105 66Q154 66 154 112V316Z" fill="#C9CCD6"/><path d="M78 142H132L154 316H56Z" fill="{{acc}}"/><path d="M96 142Q105 154 114 142"/><path d="M89 122Q84 150 88 166M121 122Q126 150 122 166"/><circle cx="105" cy="118" r="16" fill="#F2C9A0"/><circle cx="99" cy="116" r="1.8" fill="#2B2B2B"/><circle cx="111" cy="116" r="1.8" fill="#2B2B2B"/><path d="M88 106L91 86L98 96L105 82L112 96L119 86L122 106Z" fill="#F3C623"/><line x1="132" y1="162" x2="150" y2="198"/></g></svg>
+</sc-if>
+
+<sc-if value="{{ fRey }}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 210 360" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g fill="none" stroke="#2B2B2B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M46 316V60L58 38L72 60H138L152 38L164 60V316Z" fill="#C9CCD6"/><path d="M76 140L58 316H84ZM134 140L152 316H126Z" fill="#D12B2B"/><path d="M80 142H130L136 316H74Z" fill="{{acc}}"/><circle cx="105" cy="114" r="17" fill="#F2C9A0"/><circle cx="99" cy="110" r="1.8" fill="#2B2B2B"/><circle cx="111" cy="110" r="1.8" fill="#2B2B2B"/><path d="M91 122Q105 160 119 122Z" fill="#FFFEFA"/><path d="M86 100L88 76L97 88L105 70L113 88L122 76L124 100Z" fill="#F3C623"/><line x1="130" y1="162" x2="154" y2="192"/></g></svg>
+</sc-if>
+
+<sc-if value="{{ uB }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{pos}}" as="p" hint-placeholder-count="3">
+<svg viewBox="-30 -30 60 60" style="position:absolute;left:{{p.l}};top:{{p.tp}};width:{{p.w}};height:auto;aspect-ratio:1 / 1;transform:translate(-50%,-50%);overflow:visible" aria-hidden="true"><g fill="none" stroke="#2B2B2B" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M-4 -26h8l2 52h-12z" fill="#A5522B"/><path d="M4 -12q14-2 17-12q-14 0-17 12zM-4 2q-14-2-17-12q14 0 17 12zM4 14q13 0 15-10q-13-1-15 10z" fill="#5A9A5A"/></g></svg>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{ uC }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{pos}}" as="p" hint-placeholder-count="3">
+<svg viewBox="-30 -30 60 60" style="position:absolute;left:{{p.l}};top:{{p.tp}};width:{{p.w}};height:auto;aspect-ratio:1 / 1;transform:translate(-50%,-50%);overflow:visible" aria-hidden="true"><g fill="none" stroke="#2B2B2B" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M-17 -22h34c0 20-8 30-17 30s-17-10-17-30z" fill="#F3C623"/><path d="M0 8v16M-11 26h22"/><path d="M-12 -12h24"/></g></svg>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{ uE }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{pos}}" as="p" hint-placeholder-count="3">
+<svg viewBox="-30 -30 60 60" style="position:absolute;left:{{p.l}};top:{{p.tp}};width:{{p.w}};height:auto;aspect-ratio:1 / 1;transform:translate(-50%,-50%);overflow:visible" aria-hidden="true"><g fill="none" stroke="#2B2B2B" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M0 -28l6 10v32h-12v-32z" fill="#C9CCD6"/><path d="M-14 14h28"/><path d="M0 14v12"/><circle cx="0" cy="29" r="3" fill="#2B2B2B"/></g></svg>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{ uO }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{pos}}" as="p" hint-placeholder-count="3">
+<svg viewBox="-30 -30 60 60" style="position:absolute;left:{{p.l}};top:{{p.tp}};width:{{p.w}};height:auto;aspect-ratio:1 / 1;transform:translate(-50%,-50%);overflow:visible" aria-hidden="true"><g fill="none" stroke="#2B2B2B" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle r="24" fill="#F3C623"/><path d="M0 -15L8.8 12.1L-14.3 -4.6H14.3L-8.8 12.1Z"/></g></svg>
+</sc-for>
+</sc-if>
+</sc-if>
+
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;align-items:center">
+<div style="font-family:'Caveat',cursive;font-weight:700;font-size:32px;line-height:1.1;color:#2B2B2B;border-bottom:3px solid #D12B2B;padding-bottom:2px">{{claves}}</div>
+<div style="font-family:'Caveat',cursive;font-weight:500;font-size:28px;line-height:1.15;color:#D12B2B">{{frase}}</div>
+</div>
+</div>
+
+<!-- COLUMNA DERECHA 6 a 10 -->
+<div class="col">
+
+<div style="position:relative;border:2.5px solid #2B2B2B;border-radius:18px 14px 20px 16px;background:#FFFEFA;padding:16px 18px 16px 100px;min-height:96px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:4px">
+<div style="position:absolute;left:-10px;top:-12px;width:30px;height:30px;border-radius:50%;border:2px solid #2B2B2B;background:#FBF7EE;display:flex;align-items:center;justify-content:center;font-size:17px">6</div>
+<svg class="flecha" viewBox="0 0 40 24" width="40" height="24" aria-hidden="true" style="position:absolute;left:-38px;top:55%;transform:scaleX(-1)"><path d="M2 18C12 4 24 4 36 12" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round"></path><path d="M28 5l9 7-10 4" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<svg width="68" height="68" viewBox="0 0 68 68" style="position:absolute;left:16px;top:50%;margin-top:-34px" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#FFFEFA" stroke="#2B2B2B" stroke-width="2.5"></circle><circle cx="34" cy="34" r="27" fill="none" stroke="#2B2B2B" stroke-width="1"></circle><path d="M34 50C19 39 16 30 21 25c4-4 10-2 13 3 3-5 9-7 13-3 5 5 2 14-13 25z" fill="#D12B2B" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round"></path></svg>
+<div style="align-self:flex-start;font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;line-height:1;letter-spacing:.03em;border-bottom:3px solid #D12B2B">Amor</div>
+<div style="font-size:19px">{{amor}}</div>
+</div>
+
+<div style="position:relative;border:2.5px solid #2B2B2B;border-radius:14px 22px 16px 20px;background:#FFFEFA;padding:16px 18px 16px 100px;min-height:96px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:4px">
+<div style="position:absolute;left:-10px;top:-12px;width:30px;height:30px;border-radius:50%;border:2px solid #2B2B2B;background:#FBF7EE;display:flex;align-items:center;justify-content:center;font-size:17px">7</div>
+<svg class="flecha" viewBox="0 0 40 24" width="40" height="24" aria-hidden="true" style="position:absolute;left:-38px;top:55%;transform:scaleX(-1)"><path d="M2 18C12 4 24 4 36 12" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round"></path><path d="M28 5l9 7-10 4" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<svg width="68" height="68" viewBox="0 0 68 68" style="position:absolute;left:16px;top:50%;margin-top:-34px" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#FFFEFA" stroke="#2B2B2B" stroke-width="2.5"></circle><circle cx="34" cy="34" r="27" fill="none" stroke="#2B2B2B" stroke-width="1"></circle><path d="M27 26v-4h12v4" fill="none" stroke="#2B2B2B" stroke-width="2.2" stroke-linejoin="round"></path><rect x="18" y="26" width="30" height="20" rx="3" fill="#A5522B" stroke="#2B2B2B" stroke-width="2"></rect><circle cx="46" cy="42" r="7" fill="#F3C623" stroke="#2B2B2B" stroke-width="2"></circle></svg>
+<div style="align-self:flex-start;font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;line-height:1;letter-spacing:.03em;border-bottom:3px solid #D12B2B">Trabajo y dinero</div>
+<div style="font-size:19px">{{trabajo}}</div>
+</div>
+
+<div style="position:relative;border:2.5px solid #2B2B2B;border-radius:20px 16px 14px 18px;background:#FFFEFA;padding:16px 18px 16px 100px;min-height:96px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:4px">
+<div style="position:absolute;left:-10px;top:-12px;width:30px;height:30px;border-radius:50%;border:2px solid #2B2B2B;background:#FBF7EE;display:flex;align-items:center;justify-content:center;font-size:17px">8</div>
+<svg class="flecha" viewBox="0 0 40 24" width="40" height="24" aria-hidden="true" style="position:absolute;left:-38px;top:55%;transform:scaleX(-1)"><path d="M2 18C12 4 24 4 36 12" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round"></path><path d="M28 5l9 7-10 4" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<svg width="68" height="68" viewBox="0 0 68 68" style="position:absolute;left:16px;top:50%;margin-top:-34px" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#FFFEFA" stroke="#2B2B2B" stroke-width="2.5"></circle><circle cx="34" cy="34" r="27" fill="none" stroke="#2B2B2B" stroke-width="1"></circle><path d="M34 18c6 7 6 17 0 25c-6-8-6-18 0-25z" fill="#E86A8B" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round"></path><path d="M34 43c-9-1-15-6-16-15c8 0 13 5 16 15z" fill="#F29BB2" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round"></path><path d="M34 43c9-1 15-6 16-15c-8 0-13 5-16 15z" fill="#F29BB2" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round"></path><path d="M22 49h24" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round"></path></svg>
+<div style="align-self:flex-start;font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;line-height:1;letter-spacing:.03em;border-bottom:3px solid #D12B2B">Espiritualidad</div>
+<div style="font-size:19px">{{espiritu}}</div>
+</div>
+
+<div style="position:relative;border:2.5px solid #2B2B2B;border-radius:16px 18px 22px 14px;background:#FFFEFA;padding:16px 18px 16px 100px;min-height:96px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:4px">
+<div style="position:absolute;left:-10px;top:-12px;width:30px;height:30px;border-radius:50%;border:2px solid #2B2B2B;background:#FBF7EE;display:flex;align-items:center;justify-content:center;font-size:17px">9</div>
+<svg class="flecha" viewBox="0 0 40 24" width="40" height="24" aria-hidden="true" style="position:absolute;left:-38px;top:55%;transform:scaleX(-1)"><path d="M2 18C12 4 24 4 36 12" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round"></path><path d="M28 5l9 7-10 4" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<svg width="68" height="68" viewBox="0 0 68 68" style="position:absolute;left:16px;top:50%;margin-top:-34px" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#FFFEFA" stroke="#2B2B2B" stroke-width="2.5"></circle><circle cx="34" cy="34" r="27" fill="none" stroke="#2B2B2B" stroke-width="1"></circle><path d="M15 36c6-9 12-13 19-13s13 4 19 13c-6 9-12 13-19 13s-13-4-19-13z" fill="#FFFEFA" stroke="#2B2B2B" stroke-width="2" stroke-linejoin="round"></path><circle cx="34" cy="36" r="7" fill="#A5522B" stroke="#2B2B2B" stroke-width="2"></circle><circle cx="34" cy="36" r="2.5" fill="#2B2B2B"></circle><g stroke="#2B2B2B" stroke-width="2" stroke-linecap="round"><line x1="34" y1="12" x2="34" y2="17"></line><line x1="22" y1="15" x2="25" y2="19"></line><line x1="46" y1="15" x2="43" y2="19"></line></g></svg>
+<div style="align-self:flex-start;font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;line-height:1;letter-spacing:.03em;border-bottom:3px solid #D12B2B">Consejo</div>
+<div style="font-size:19px">{{consejo}}</div>
+</div>
+
+<div style="position:relative;border:2.5px solid #2B2B2B;border-radius:22px 14px 16px 20px;background:#FFFEFA;padding:16px 18px 16px 100px;min-height:96px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:4px">
+<div style="position:absolute;left:-10px;top:-12px;width:30px;height:30px;border-radius:50%;border:2px solid #2B2B2B;background:#FBF7EE;display:flex;align-items:center;justify-content:center;font-size:17px">10</div>
+<svg class="flecha" viewBox="0 0 40 24" width="40" height="24" aria-hidden="true" style="position:absolute;left:-38px;top:55%;transform:scaleX(-1)"><path d="M2 18C12 4 24 4 36 12" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round"></path><path d="M28 5l9 7-10 4" fill="none" stroke="#2B2B2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<svg width="68" height="68" viewBox="0 0 68 68" style="position:absolute;left:16px;top:50%;margin-top:-34px" aria-hidden="true"><circle cx="34" cy="34" r="32" fill="#FFFEFA" stroke="#2B2B2B" stroke-width="2.5"></circle><circle cx="34" cy="34" r="27" fill="none" stroke="#2B2B2B" stroke-width="1"></circle><text x="34" y="48" text-anchor="middle" font-family="Bebas Neue, Impact, sans-serif" font-size="46" fill="#D12B2B" stroke="#2B2B2B" stroke-width="1.5">?</text></svg>
+<div style="align-self:flex-start;font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;line-height:1;letter-spacing:.03em;border-bottom:3px solid #D12B2B">Reflexión</div>
+<div style="font-size:19px">{{reflex}}</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- NAVEGACION -->
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:12px">
+<button type="button" onClick="{{prev}}" style="min-height:48px;padding:0 26px;border:2.5px solid #2B2B2B;border-radius:14px 18px 12px 16px;background:#FFFEFA;color:#2B2B2B;font-family:'Bebas Neue',Impact,sans-serif;font-size:24px;letter-spacing:.06em;cursor:pointer">← Anterior</button>
+<button type="button" onClick="{{next}}" style="min-height:48px;padding:0 26px;border:2.5px solid #2B2B2B;border-radius:18px 12px 16px 14px;background:#D12B2B;color:#FFFEFA;font-family:'Bebas Neue',Impact,sans-serif;font-size:24px;letter-spacing:.06em;cursor:pointer">Siguiente →</button>
+</div>
+
+</div>
+</div>
+</template>
+<script>
+
+class DCLogic {
+  constructor() { this.state = {}; this.props = {}; }
+  setState(o) { Object.assign(this.state, typeof o === 'function' ? o(this.state) : o); render(); }
+}
+
+
+class Component extends DCLogic {
+  renderVals() {
+    const D = [
+      { n: "0", nombre: "EL LOCO", esencia: "Salto de fe", signif: "Empezar sin mapa, con confianza y asombro.", simb: ["Acantilado", "Perrito", "Rosa blanca", "Bolsa al hombro", "Sol"], luz: ["Espontaneidad", "Apertura", "Inocencia", "Libertad"], sombra: ["Imprudencia", "Descuido", "Ingenuidad", "Huir de compromisos"], amor: "Un vínculo que arranca liviano, sin guion ni garantías.", trabajo: "Un proyecto nuevo o un cambio de rumbo; ojo con no calcular nada.", espiritu: "Confiar en el camino sin necesitar verlo entero.", consejo: "Dar el primer paso, mirando dónde se pisa.", reflex: "¿Qué haría si no me diera miedo empezar?", claves: "Inicio ~ Confianza ~ Riesgo", frase: "Todo viaje empieza con un paso.", nota: "Un salto sin mirar también es un salto." },
+      { n: "I", nombre: "EL MAGO", esencia: "Voluntad en acción", signif: "Usar los recursos disponibles para convertir una idea en hecho.", simb: ["Mesa con los cuatro palos", "Varita al cielo", "Infinito", "Rosas y lirios"], luz: ["Iniciativa", "Habilidad", "Foco", "Comunicación"], sombra: ["Manipulación", "Engaño", "Talento desperdiciado", "Dispersión"], amor: "Seducción y buena comunicación; conviene que el discurso coincida con los actos.", trabajo: "Todo lo necesario está a mano: es hora de ejecutar.", espiritu: "Intención clara: lo de arriba se encarna abajo.", consejo: "Elegir una intención y poner manos a la obra.", reflex: "¿Qué recursos ya tengo y no estoy usando?", claves: "Voluntad ~ Recursos ~ Acción", frase: "Querer no alcanza: hay que hacer.", nota: "Como es arriba, es abajo." },
+      { n: "II", nombre: "LA SACERDOTISA", esencia: "Intuición", signif: "Saber sin explicar: escuchar lo que aún no se dice.", simb: ["Columnas B y J", "Velo con granadas", "Luna a sus pies", "Rollo de la Torá", "Cruz solar"], luz: ["Intuición", "Reserva", "Sabiduría interior", "Misterio"], sombra: ["Secretos", "Desconexión interior", "Frialdad", "Información oculta"], amor: "Un vínculo con mucho por decir y poco dicho.", trabajo: "Observar y reunir información antes de mover una pieza.", espiritu: "Silencio, sueños y atención a lo sutil.", consejo: "Esperar, escuchar y confiar en la primera impresión.", reflex: "¿Qué ya sé, aunque todavía no lo diga?", claves: "Silencio ~ Intuición ~ Misterio", frase: "No todo se responde con palabras.", nota: "Lo que se calla también informa." },
+      { n: "III", nombre: "LA EMPERATRIZ", esencia: "Abundancia fértil", signif: "Cuidar y dejar crecer: la creatividad que nutre.", simb: ["Trigo", "Corona de doce estrellas", "Cetro", "Corazón con Venus", "Bosque y río"], luz: ["Creatividad", "Cuidado", "Abundancia", "Sensualidad"], sombra: ["Sobreprotección", "Dependencia", "Bloqueo creativo", "Descuido de sí"], amor: "Afecto generoso, ternura y disfrute del cuerpo.", trabajo: "Proyectos que crecen con constancia; cuidar a los equipos.", espiritu: "La naturaleza como maestra y los ciclos como guía.", consejo: "Nutrir lo que se quiere ver crecer, incluido uno mismo.", reflex: "¿Qué necesita cuidado en mi vida ahora?", claves: "Fertilidad ~ Cuidado ~ Disfrute", frase: "Lo que se cuida, florece.", nota: "Cuidar sin ahogar." },
+      { n: "IV", nombre: "EL EMPERADOR", esencia: "Estructura", signif: "El orden que sostiene: límites claros y responsabilidad asumida.", simb: ["Trono de piedra", "Carneros", "Cetro (ankh)", "Orbe", "Montañas"], luz: ["Disciplina", "Protección", "Liderazgo", "Estabilidad"], sombra: ["Rigidez", "Control", "Autoritarismo", "Miedo a perder el mando"], amor: "Compromiso, seguridad y necesidad de reglas claras.", trabajo: "Es momento de organizar, no de improvisar.", espiritu: "La disciplina también es una forma de devoción.", consejo: "Poner un límite donde hoy hay desorden.", reflex: "¿Dónde me falta estructura y no coraje?", claves: "Orden ~ Protección ~ Estabilidad", frase: "La firmeza también puede cuidar.", nota: "Un buen límite también da libertad." },
+      { n: "V", nombre: "EL HIEROFANTE", esencia: "Tradición y enseñanza", signif: "Transmitir y aprender un camino compartido.", simb: ["Llaves cruzadas", "Dos discípulos", "Triple cruz", "Columnas", "Tiara"], luz: ["Enseñanza", "Pertenencia", "Ritual", "Guía"], sombra: ["Dogma", "Conformismo", "Rebeldía sin criterio", "Autoridad vacía"], amor: "Compromisos formales y valores compartidos.", trabajo: "Seguir procesos, estudiar, formarse o enseñar.", espiritu: "Una tradición o un maestro que ordene la práctica.", consejo: "Aprender las reglas antes de romperlas.", reflex: "¿Qué creencias heredadas sigo sin cuestionar?", claves: "Tradición ~ Maestro ~ Ritual", frase: "Se aprende dentro de una tradición.", nota: "Saber el porqué de la regla." },
+      { n: "VI", nombre: "LOS ENAMORADOS", esencia: "Elección con valores", signif: "Elegir con conciencia, alineado con lo que se valora.", simb: ["Pareja desnuda", "Ángel", "Árbol de la vida", "Serpiente", "Montaña"], luz: ["Unión", "Honestidad", "Armonía", "Decisión consciente"], sombra: ["Indecisión", "Desequilibrio", "Tentación", "Evitar elegir"], amor: "Vínculo profundo; elegir con la verdad por delante.", trabajo: "Una decisión o sociedad que exige coherencia.", espiritu: "Unir opuestos internos y vivir en coherencia.", consejo: "Elegir según los valores, no por presión.", reflex: "¿Esta elección me acerca a lo que valoro?", claves: "Elección ~ Unión ~ Valores", frase: "Elegir también es renunciar.", nota: "No siempre habla de amor romántico." },
+      { n: "VII", nombre: "EL CARRO", esencia: "Determinación", signif: "Avanzar con voluntad, guiando fuerzas opuestas.", simb: ["Dos esfinges", "Dosel de estrellas", "Armadura", "Ciudad detrás", "Disco alado"], luz: ["Victoria", "Foco", "Autodisciplina", "Avance"], sombra: ["Agresividad", "Falta de rumbo", "Control forzado", "Arrogancia"], amor: "Un vínculo que avanza; cuidar de no atropellar.", trabajo: "Meta clara y empuje para llegar.", espiritu: "Dirigir la propia energía en lugar de que ella dirija.", consejo: "Tomar las riendas y definir el destino.", reflex: "¿Hacia dónde voy y qué tira en otra dirección?", claves: "Avance ~ Voluntad ~ Dominio", frase: "Ganar es sostener el rumbo.", nota: "Las dos fuerzas tiran: hay que guiarlas." },
+      { n: "VIII", nombre: "LA FUERZA", esencia: "Coraje suave", signif: "La fuerza que no golpea: paciencia y compasión.", simb: ["León", "Infinito sobre la cabeza", "Guirnalda de flores", "Vestido blanco", "Montaña"], luz: ["Paciencia", "Valentía serena", "Compasión", "Autodominio"], sombra: ["Inseguridad", "Duda", "Reprimir el instinto", "Impaciencia"], amor: "Ternura y paciencia para sostener al otro y a uno mismo.", trabajo: "Persistir con calma ante un desafío.", espiritu: "Hacer las paces con el propio instinto.", consejo: "Encarar el miedo con suavidad, no con violencia.", reflex: "¿Qué parte mía necesita ternura y no dominio?", claves: "Coraje ~ Paciencia ~ Ternura", frase: "La calma también es poder.", nota: "En algunos mazos es la carta XI." },
+      { n: "IX", nombre: "EL ERMITAÑO", esencia: "Introspección", signif: "Retirarse a buscar la propia luz.", simb: ["Linterna con estrella", "Bastón", "Manto gris", "Cima nevada", "Barba blanca"], luz: ["Sabiduría", "Soledad elegida", "Búsqueda", "Guía"], sombra: ["Aislamiento", "Retraimiento", "Rechazo al contacto", "Amargura"], amor: "Tiempo a solas para saber qué se busca en un vínculo.", trabajo: "Estudio profundo o trabajo en soledad.", espiritu: "Meditación y silencio como camino.", consejo: "Tomarse un tiempo para pensar sin ruido.", reflex: "¿Qué necesito escuchar cuando me quedo en silencio?", claves: "Silencio ~ Búsqueda ~ Guía", frase: "La luz propia alumbra el paso.", nota: "Estar solo no es estar aislado." },
+      { n: "X", nombre: "LA RUEDA DE LA FORTUNA", esencia: "Ciclos", signif: "Todo gira: lo bueno y lo difícil pasan.", simb: ["Rueda con letras", "Esfinge", "Serpiente", "Anubis", "Cuatro seres en las esquinas"], luz: ["Cambio de suerte", "Oportunidad", "Destino", "Movimiento"], sombra: ["Mala racha", "Resistencia al cambio", "Fatalismo", "Depender de la suerte"], amor: "Giro inesperado: un encuentro o un cambio de etapa.", trabajo: "Cambio de ciclo; aprovechar la oportunidad que gira.", espiritu: "Aceptar los ciclos y soltar el control.", consejo: "Adaptarse al giro en vez de pelear contra él.", reflex: "¿Qué ciclo se está cerrando y cuál empieza?", claves: "Ciclo ~ Giro ~ Destino", frase: "Nada gira para siempre en el mismo punto.", nota: "Arriba, abajo y otra vez." },
+      { n: "XI", nombre: "LA JUSTICIA", esencia: "Equilibrio y verdad", signif: "Cada acción tiene consecuencias: actuar con honestidad.", simb: ["Balanza", "Espada recta", "Velo detrás", "Corona", "Manto rojo"], luz: ["Verdad", "Equidad", "Responsabilidad", "Claridad"], sombra: ["Injusticia", "Evasión", "Culpar a otros", "Juicio severo"], amor: "Reciprocidad y honestidad: un balance entre dar y recibir.", trabajo: "Contratos, trámites y acuerdos justos.", espiritu: "Karma entendido como causa y efecto.", consejo: "Decidir con hechos y asumir las consecuencias.", reflex: "¿Estoy siendo justo conmigo y con los demás?", claves: "Verdad ~ Equilibrio ~ Consecuencia", frase: "Lo que se siembra vuelve.", nota: "En algunos mazos es la carta VIII." },
+      { n: "XII", nombre: "EL COLGADO", esencia: "Nueva perspectiva", signif: "Pausar y rendirse para ver desde otro ángulo.", simb: ["Árbol en forma de T", "Pie atado", "Aureola", "Piernas en cuatro", "Rostro sereno"], luz: ["Pausa", "Entrega", "Otra mirada", "Sacrificio con sentido"], sombra: ["Estancamiento", "Victimismo", "Postergar", "Resistencia a soltar"], amor: "Detener la urgencia y mirar el vínculo desde otro lado.", trabajo: "Pausa forzada o voluntaria: reevaluar antes de seguir.", espiritu: "Rendirse al proceso para recibir una visión.", consejo: "Dejar de forzar y cambiar el punto de vista.", reflex: "¿Qué veo distinto si miro al revés?", claves: "Pausa ~ Entrega ~ Perspectiva", frase: "A veces se avanza deteniéndose.", nota: "Colgado, pero sereno." },
+      { n: "XIII", nombre: "LA MUERTE", esencia: "Transformación", signif: "Cerrar lo que terminó para que algo nuevo pueda nacer.", simb: ["Esqueleto con armadura", "Bandera con rosa blanca", "Sol que sale", "Rey caído", "Río"], luz: ["Final necesario", "Renovación", "Soltar", "Transformación"], sombra: ["Resistencia", "Aferrarse", "Miedo al cambio", "Estancamiento"], amor: "Un ciclo termina para que otro pueda empezar.", trabajo: "Cierre de una etapa laboral; reinventarse.", espiritu: "Morir simbólicamente para renacer.", consejo: "Soltar lo que ya cumplió su función.", reflex: "¿Qué ya terminó y todavía no dejo ir?", claves: "Final ~ Cambio ~ Renacer", frase: "Soltar también es crear espacio.", nota: "Rara vez significa muerte literal." },
+      { n: "XIV", nombre: "LA TEMPLANZA", esencia: "Equilibrio", signif: "Mezclar con medida para encontrar el punto justo.", simb: ["Ángel con alas", "Dos copas", "Un pie en el agua", "Camino a la montaña", "Iris"], luz: ["Moderación", "Paciencia", "Armonía", "Integración"], sombra: ["Exceso", "Desajuste", "Impaciencia", "Extremos"], amor: "Un vínculo que se cocina a fuego lento y se equilibra.", trabajo: "Combinar tareas, ritmos o equipos con medida.", espiritu: "Integrar cuerpo, mente y espíritu.", consejo: "Buscar el punto medio y no apurar el proceso.", reflex: "¿Dónde me paso o me quedo corto?", claves: "Medida ~ Mezcla ~ Paciencia", frase: "La medida justa también es arte.", nota: "Una copa vierte en la otra." },
+      { n: "XV", nombre: "EL DIABLO", esencia: "La sombra", signif: "Ver lo que ata para poder elegir si seguir atado.", simb: ["Figura cornuda", "Pareja encadenada", "Pentagrama invertido", "Antorcha", "Cadenas flojas"], luz: ["Deseo consciente", "Placer", "Ver la propia sombra", "Liberación posible"], sombra: ["Apego", "Adicción", "Culpar al exterior", "Dependencia"], amor: "Atracción intensa; cuidar que no se vuelva dependencia.", trabajo: "Un empleo o hábito que ata; revisar qué se tolera por miedo.", espiritu: "Mirar la propia sombra sin juzgarla.", consejo: "Notar las cadenas: están más flojas de lo que parecen.", reflex: "¿Qué me ata que podría soltar?", claves: "Apego ~ Sombra ~ Deseo", frase: "Lo que se ve pierde parte de su poder.", nota: "Las cadenas del dibujo están sueltas." },
+      { n: "XVI", nombre: "LA TORRE", esencia: "Ruptura", signif: "Cae lo que estaba construido sobre una base falsa.", simb: ["Torre", "Rayo", "Corona que cae", "Figuras que caen", "Llamas"], luz: ["Revelación", "Liberación", "Verdad", "Reconstrucción"], sombra: ["Miedo al derrumbe", "Evitar el cambio", "Crisis demorada", "Negación"], amor: "Una verdad sacude el vínculo y lo obliga a reordenarse.", trabajo: "Cambio brusco o caída de un plan: hay que reconstruir.", espiritu: "Despertar después de una crisis.", consejo: "Dejar caer lo falso y reconstruir sobre algo firme.", reflex: "¿Qué estructura ya no se sostiene?", claves: "Ruptura ~ Revelación ~ Despertar", frase: "A veces hay que derribar para ver.", nota: "Es el golpe que abre una ventana." },
+      { n: "XVII", nombre: "LA ESTRELLA", esencia: "Esperanza", signif: "Calma después de la tormenta: sanar y confiar.", simb: ["Estrella grande y siete chicas", "Mujer desnuda", "Dos jarras", "Estanque", "Pájaro sobre el árbol"], luz: ["Esperanza", "Sanación", "Inspiración", "Serenidad"], sombra: ["Desánimo", "Desconfianza", "Desconexión", "Falta de fe"], amor: "Sanar y volver a confiar en el vínculo.", trabajo: "Proyecto con visión a largo plazo.", espiritu: "Conexión con la guía interior.", consejo: "Dar espacio al descanso y seguir confiando.", reflex: "¿Qué me devuelve la esperanza?", claves: "Esperanza ~ Sanación ~ Fe", frase: "Después de la noche, la luz.", nota: "Una jarra a la tierra, otra al agua." },
+      { n: "XVIII", nombre: "LA LUNA", esencia: "Lo incierto", signif: "Entre sueños y miedos: no todo se ve con claridad.", simb: ["Luna con rostro", "Perro y lobo", "Cangrejo del agua", "Dos torres", "Camino"], luz: ["Intuición", "Sueños", "Imaginación", "Sensibilidad"], sombra: ["Ilusión", "Ansiedad", "Miedos", "Confusión"], amor: "Inseguridad: falta claridad sobre lo que se siente o se dice.", trabajo: "Información incompleta: esperar antes de decidir.", espiritu: "Trabajar los sueños y el inconsciente.", consejo: "No decidir por miedo: esperar a ver con claridad.", reflex: "¿Qué es miedo y qué es realidad?", claves: "Sueño ~ Ilusión ~ Intuición", frase: "No todo lo que se ve de noche es real.", nota: "Perro y lobo: lo doméstico y lo salvaje." },
+      { n: "XIX", nombre: "EL SOL", esencia: "Alegría", signif: "Claridad, vitalidad y éxito que se muestra.", simb: ["Sol con rostro", "Niño sobre caballo blanco", "Girasoles", "Muro", "Bandera roja"], luz: ["Alegría", "Éxito", "Vitalidad", "Claridad"], sombra: ["Optimismo exagerado", "Ego", "Éxito demorado", "Exceso de ilusión"], amor: "Un vínculo sano, alegre y transparente.", trabajo: "Reconocimiento y buenos resultados.", espiritu: "Reconectar con la inocencia y el disfrute.", consejo: "Mostrarse y celebrar lo logrado.", reflex: "¿Qué me da alegría de verdad?", claves: "Alegría ~ Claridad ~ Éxito", frase: "Hay días en que todo se ve claro.", nota: "Es de las cartas más luminosas." },
+      { n: "XX", nombre: "EL JUICIO", esencia: "Llamado", signif: "Despertar, hacer balance y responder al llamado.", simb: ["Ángel con trompeta", "Figuras que se levantan", "Ataúdes", "Montañas", "Bandera con cruz"], luz: ["Renacer", "Balance", "Perdón", "Llamado"], sombra: ["Autocrítica", "Duda", "Ignorar el llamado", "Culpa"], amor: "Perdonar y volver a empezar con otra mirada.", trabajo: "Una vocación o un cambio de rumbo que se vuelve evidente.", espiritu: "Resurrección interior y sentido de propósito.", consejo: "Escuchar el llamado y dar el paso.", reflex: "¿A qué me siento llamado?", claves: "Llamado ~ Balance ~ Renacer", frase: "Se puede empezar de nuevo.", nota: "Perdonar suma a responder." },
+      { n: "XXI", nombre: "EL MUNDO", esencia: "Plenitud", signif: "Un ciclo completo y bien integrado.", simb: ["Guirnalda", "Figura danzante", "Cuatro seres", "Dos varitas", "Cintas rojas"], luz: ["Culminación", "Logro", "Integración", "Plenitud"], sombra: ["Cierre pendiente", "Falta el último paso", "Estancamiento", "Miedo a terminar"], amor: "Plenitud y vínculo maduro.", trabajo: "Proyecto concluido; viajes y logros.", espiritu: "Totalidad: integrar todo el viaje.", consejo: "Cerrar bien el ciclo antes de abrir otro.", reflex: "¿Qué me falta para sentirme completo?", claves: "Cierre ~ Plenitud ~ Integración", frase: "Terminar es también un arte.", nota: "Y el viaje empieza de nuevo con el Loco." }
+    ];
+    const K = (esencia, signif, simb, luz, sombra, amor, trabajo, espiritu, consejo, reflex) => ({ esencia: esencia, signif: signif, simb: simb.split("|"), luz: luz.split("|"), sombra: sombra.split("|"), amor: amor, trabajo: trabajo, espiritu: espiritu, consejo: consejo, reflex: reflex });
+    const SUITS = [
+      { name: "Bastos", up: "BASTOS", bg: "#F9DCB5", acc: "#E8892B", nota: "Fuego: energía, acción y proyectos" },
+      { name: "Copas", up: "COPAS", bg: "#BFE0F2", acc: "#3F72C9", nota: "Agua: emociones, vínculos e intuición" },
+      { name: "Espadas", up: "ESPADAS", bg: "#E0DCF0", acc: "#7B5AA6", nota: "Aire: mente, verdad y decisiones" },
+      { name: "Oros", up: "OROS", bg: "#D8EBC0", acc: "#5A9A5A", nota: "Tierra: trabajo, dinero y cuerpo" }
+    ];
+    const RANKS = ["As", "Dos", "Tres", "Cuatro", "Cinco", "Seis", "Siete", "Ocho", "Nueve", "Diez", "Sota", "Caballero", "Reina", "Rey"];
+    const RSHORT = ["As", "2", "3", "4", "5", "6", "7", "8", "9", "10", "Sota", "Cab.", "Reina", "Rey"];
+    const MN = [
+      [
+        K("Chispa creativa", "Un impulso nuevo que pide ser encendido.", "Mano que sale de una nube|Vara florecida|Hojas que caen|Paisaje lejano", "Inspiración|Entusiasmo|Vitalidad", "Idea sin ejecutar|Falta de impulso|Retraso", "Atracción que enciende; ganas de empezar algo con pasión.", "Un proyecto o idea nueva con energía para arrancar.", "Un llamado interior que despierta la vocación.", "Actuar sobre la idea mientras está viva.", "¿Qué quiero encender hoy?"),
+        K("Decidir el rumbo", "Con el primer paso dado, falta elegir hacia dónde crecer.", "Figura en una muralla|Globo en la mano|Dos varas|Mar a lo lejos", "Planificación|Visión|Valentía de elegir", "Miedo a salir|Indecisión|Quedarse en lo conocido", "Salir de la zona cómoda para buscar algo más; un vínculo a distancia.", "Planear a largo plazo; evaluar una expansión.", "Mirar más allá de lo conocido.", "Mirar el mapa completo antes de elegir ruta.", "¿Qué tengo y a dónde quiero llegar?"),
+        K("Expansión", "El plan está en marcha y se espera su fruto.", "Figura de espaldas|Tres varas plantadas|Barcos en el mar|Horizonte", "Visión de futuro|Cooperación|Progreso", "Impaciencia|Retrasos|Expectativas irreales", "Esperar con paciencia a alguien o algo que viene de lejos.", "Primeros resultados; negocios que cruzan fronteras.", "Confiar en que el esfuerzo da frutos.", "Seguir sembrando y mirar lejos.", "¿Qué estoy esperando que llegue?"),
+        K("Celebración", "Un logro que se festeja y da base estable.", "Guirnalda de flores|Cuatro varas|Gente festejando|Castillo al fondo", "Alegría|Hogar|Comunidad", "Tensión en casa|Falta de armonía|Celebrar antes de tiempo", "Compromiso, boda o encuentro familiar alegre.", "Hito alcanzado; equipo que celebra.", "Gratitud por lo recorrido.", "Detenerse a festejar con quienes acompañaron.", "¿Qué logro merece una celebración?"),
+        K("Competencia", "Choque de ideas y de egos que mueve la energía.", "Cinco figuras con varas|Terreno abierto|Ropas de colores|Cielo despejado", "Dinamismo|Sana competencia|Aprendizaje", "Conflicto sin sentido|Dispersión|Peleas de ego", "Discusiones y roces; ganas de imponer la propia versión.", "Lluvia de ideas, rivalidad o caos creativo.", "Los desacuerdos enseñan tolerancia.", "Canalizar la tensión en algo constructivo.", "¿Peleo por tener razón o por avanzar?"),
+        K("Victoria", "Reconocimiento después del esfuerzo.", "Jinete con corona de laurel|Caballo blanco|Vara con corona|Multitud", "Éxito público|Confianza|Reconocimiento", "Soberbia|Caída de prestigio|Éxito sin base", "Orgullo compartido; sentirse visto y valorado.", "Ascenso o reconocimiento por el logro.", "Celebrar sin perder la humildad.", "Disfrutar el aplauso sin creérselo demasiado.", "¿Quién me acompañó en este logro?"),
+        K("Defender el lugar", "Sostener la posición frente a la presión.", "Figura en lo alto de una colina|Seis varas abajo|Zapatos distintos|Una vara en defensa", "Coraje|Convicción|Perseverancia", "Agotamiento|Sentirse atacado|Rendirse", "Defender un vínculo o poner límites.", "Competencia que obliga a sostener la posición.", "Fidelidad a las propias creencias.", "Mantener la postura sin volverse rígido.", "¿Qué vale la pena defender?"),
+        K("Velocidad", "Todo se mueve rápido hacia su destino.", "Ocho varas en el aire|Cielo abierto|Río|Colinas verdes", "Rapidez|Noticias|Avance", "Prisa|Mensajes cruzados|Pérdida de foco", "Mensajes, viajes o definiciones veloces.", "Proyectos que se aceleran; trámites que avanzan.", "Fluir con el momento.", "Aprovechar el envión y mantener el foco.", "¿Hacia dónde apunta todo este movimiento?"),
+        K("Resistir", "Cansado pero firme, a un paso de la meta.", "Figura herida con venda|Vara de apoyo|Ocho varas detrás|Mirada alerta", "Resiliencia|Experiencia|Última resistencia", "Desconfianza|Agotamiento|Defensiva excesiva", "Cautela por heridas pasadas.", "Último esfuerzo antes de terminar.", "Las cicatrices también enseñan.", "Descansar un momento y seguir; falta poco.", "¿Qué batalla puedo dejar de pelear?"),
+        K("Sobrecarga", "Cargar con demasiado por no soltar nada.", "Figura encorvada|Diez varas atadas|Aldea cercana|Camino de tierra", "Esfuerzo|Responsabilidad|Cerca del final", "Agobio|Cargas ajenas|Falta de delegación", "Dar demasiado hasta agotarse.", "Exceso de tareas; hay que delegar.", "Soltar lo que no corresponde cargar.", "Repartir el peso o dejar algo en el camino.", "¿Qué carga no es mía?"),
+        K("Mensajera", "Entusiasmo de principiante y una idea que llama.", "Joven con vara|Túnica con salamandras|Desierto|Pirámides lejanas", "Curiosidad|Entusiasmo|Noticias", "Inmadurez|Impulsividad|Planes sin base", "Un coqueteo o una declaración inesperada.", "Propuesta o proyecto prometedor.", "Disposición a aprender algo nuevo.", "Explorar con ganas y sin presión.", "¿Qué me da curiosidad?"),
+        K("Aventura", "Energía en movimiento, a gran velocidad.", "Caballero con armadura|Caballo en carrera|Vara al frente|Plumas rojas", "Coraje|Pasión|Acción", "Imprudencia|Arrebato|Dejar todo a mitad", "Romance intenso que puede ser fugaz.", "Cambio de lugar o proyecto audaz.", "Ir tras un ideal.", "Avanzar con ganas, midiendo las consecuencias.", "¿Corro hacia algo o escapo de algo?"),
+        K("Carisma", "Calidez que inspira y atrae.", "Reina en trono|Gato negro|Girasoles|Vara florecida", "Magnetismo|Confianza|Generosidad", "Celos|Manipulación|Orgullo", "Pasión cálida y compromiso entusiasta.", "Liderazgo inspirador y buena imagen.", "Brillar sin apagar a otros.", "Mostrarse tal cual con calidez.", "¿Qué parte mía quiere brillar?"),
+        K("Liderazgo visionario", "Quien convierte una visión en realidad.", "Rey en trono|Salamandras|Capa flameante|Vara florecida", "Visión|Autoridad|Audacia", "Autoritarismo|Impaciencia|Ego", "Pareja protectora y apasionada.", "Emprendedor o jefe que inspira.", "Guiar con el ejemplo.", "Liderar con visión y escuchar al equipo.", "¿Qué visión quiero encarnar?")
+      ],
+      [
+        K("Corazón abierto", "Un nuevo capítulo emocional que se ofrece.", "Mano que sostiene una copa|Paloma con hostia|Cinco chorros de agua|Lotos", "Amor nuevo|Compasión|Intuición", "Emociones reprimidas|Vacío|Rechazar el afecto", "Comienzo de un vínculo o amor que se renueva.", "Trabajo que llena el corazón.", "Apertura a la gracia y a lo sagrado.", "Dejar que el sentimiento fluya.", "¿Qué siento que pide espacio?"),
+        K("Unión", "Reciprocidad y entendimiento entre dos.", "Pareja con copas|Caduceo con cabeza de león|Casa en la colina|Intercambio de brindis", "Armonía|Reciprocidad|Atracción", "Desequilibrio|Ruptura de acuerdos|Falta de comunicación", "Encuentro mutuo; una relación en pie de igualdad.", "Sociedad o acuerdo beneficioso.", "Unir opuestos.", "Dar y recibir en la misma medida.", "¿Hay reciprocidad en mi vínculo?"),
+        K("Celebrar juntos", "Alegría compartida entre amigas y amigos.", "Tres mujeres que brindan|Frutas y flores|Guirnalda|Copas en alto", "Amistad|Festejo|Comunidad", "Excesos|Chismes|Exclusión", "Amistades que sostienen; fiesta o reunión.", "Equipo unido; festejo de un proyecto.", "El disfrute también es espiritual.", "Rodearse de gente que suma.", "¿Quiénes son mi tribu?"),
+        K("Apatía", "Ofrecieron algo, pero la mirada está en otro lado.", "Figura sentada con brazos cruzados|Tres copas al frente|Copa ofrecida desde una nube|Árbol", "Contemplación|Pausa|Reevaluar", "Aburrimiento|Ceguera ante oportunidades|Desgano", "Desinterés o duda; la oferta está pero no se ve.", "Estancamiento; falta de motivación.", "Mirar hacia adentro antes de buscar afuera.", "Mirar la propuesta que está frente a vos.", "¿Qué estoy ignorando por estar distraído?"),
+        K("Duelo", "Mirar lo perdido sin ver lo que queda.", "Figura de capa negra|Tres copas volcadas|Dos copas de pie|Río y puente", "Procesar la pena|Aceptación|Aprender del dolor", "Rumiar|Arrepentimiento|No ver lo que queda", "Tristeza por una pérdida o ruptura.", "Decepción por un resultado.", "Duelo que lleva a una nueva visión.", "Dar lugar al llanto y luego girar la vista.", "¿Qué tengo todavía en pie?"),
+        K("Nostalgia", "Recuerdos y gestos de la infancia que sanan.", "Niños con copas|Flores blancas|Casa antigua|Guardia al fondo", "Ternura|Reencuentros|Inocencia", "Vivir en el pasado|Idealizar|Dependencia", "Un amor del pasado que vuelve, o gestos de cariño simples.", "Retomar algo anterior.", "Reconectar con el niño interior.", "Visitar el pasado sin quedarse a vivir.", "¿Qué me recuerda la infancia?"),
+        K("Ilusiones", "Demasiadas opciones, pocas bases.", "Silueta frente a nubes|Siete copas|Serpiente, castillo, joyas|Dragón", "Imaginación|Variedad de opciones|Creatividad", "Confusión|Fantasías|Falta de decisión", "Idealizar a alguien o dudar entre opciones.", "Muchas ideas sin plan.", "Distinguir visión de espejismo.", "Elegir una opción y bajarla a tierra.", "¿Cuál de estas ilusiones es real?"),
+        K("Dejar atrás", "Irse de lo que ya no llena.", "Figura que se aleja|Ocho copas apiladas|Luna y sol|Montañas", "Valentía de cambiar|Búsqueda de sentido|Madurez", "Escapar|Dejar sin cierre|Nostalgia", "Abandonar un vínculo que no nutre.", "Dejar un puesto o proyecto vacío.", "Buscar algo más profundo.", "Soltar y caminar hacia lo que llama.", "¿Qué necesito dejar para encontrarme?"),
+        K("Deseo cumplido", "Satisfacción y buena fortuna.", "Hombre sentado con brazos cruzados|Nueve copas en arco|Telón azul|Mesa", "Satisfacción|Gratitud|Abundancia", "Vanidad|Exceso|Conformismo", "Bienestar emocional y placer compartido.", "Resultados que satisfacen.", "Gratitud por lo que ya se tiene.", "Disfrutar lo logrado con gratitud.", "¿Qué deseo cumplido estoy dando por hecho?"),
+        K("Plenitud familiar", "Hogar y afecto en armonía.", "Pareja con brazos en alto|Niños jugando|Arcoíris de copas|Casa", "Armonía|Familia|Felicidad", "Imagen perfecta|Conflictos ocultos|Idealizar el hogar", "Familia unida o relación estable y feliz.", "Un trabajo con sentido y buen clima.", "Amor incondicional.", "Cuidar lo que ya se construyó.", "¿Qué significa hogar para mí?"),
+        K("Mensaje del corazón", "Una sorpresa emotiva o una idea creativa.", "Joven con copa|Pez que sale de la copa|Mar|Túnica florida", "Sensibilidad|Imaginación|Invitación", "Inmadurez emocional|Hipersensibilidad|Evasión", "Una propuesta romántica o un gesto tierno.", "Proyecto creativo o idea artística.", "Escuchar mensajes de la intuición.", "Seguir la intuición con curiosidad.", "¿Qué mensaje trae mi parte sensible?"),
+        K("Romántico", "Avance con corazón y gracia.", "Caballero con copa|Caballo blanco|Alas en el casco|Río", "Encanto|Propuesta|Idealismo", "Promesas vacías|Fantasía|Cambios de humor", "Un seductor o declaración de amor.", "Propuesta atractiva.", "Seguir el ideal del corazón.", "Ofrecer lo que se siente, pero con los pies en la tierra.", "¿Mis gestos son coherentes con mis palabras?"),
+        K("Empatía", "Intuición profunda y cuidado afectivo.", "Reina con copa tapada|Trono junto al mar|Conchas|Ángeles", "Compasión|Intuición|Contención", "Dependencia emocional|Absorber el dolor ajeno|Fantasía", "Amor cuidadoso, sensible y profundo.", "Trabajo con las emociones: cuidado, arte, terapia.", "Escuchar el mundo interior.", "Cuidar a otros sin descuidarse.", "¿Qué necesito para sostenerme?"),
+        K("Madurez emocional", "Control sereno de las emociones.", "Rey en trono sobre el mar|Pez en el collar|Barco|Copa en mano", "Equilibrio|Diplomacia|Generosidad", "Frialdad|Manipulación emocional|Represión", "Pareja estable y emocionalmente madura.", "Liderazgo empático.", "Convivir con las propias emociones.", "Sentir sin dejarse arrastrar.", "¿Sé nombrar lo que siento?")
+      ],
+      [
+        K("Claridad", "La verdad que corta lo confuso.", "Mano que sostiene una espada|Corona con laurel|Montañas|Hojas de olivo", "Verdad|Lucidez|Justicia", "Confusión|Palabras duras|Mala información", "Hablar con claridad y poner las cosas en su lugar.", "Una idea clara; una decisión importante.", "Discernir lo real de lo ilusorio.", "Decir lo que se piensa con precisión.", "¿Qué verdad estoy evitando?"),
+        K("Indecisión", "Equilibrio forzado entre dos opciones.", "Figura con los ojos vendados|Dos espadas cruzadas|Mar en calma|Luna creciente", "Pausa|Equilibrio|Neutralidad", "Evitar elegir|Bloqueo|Negación", "Tensión sin resolver; dudar si dar el paso.", "Decisión pendiente.", "Escuchar la voz que se evita.", "Quitarse la venda y mirar los datos.", "¿Qué no quiero ver?"),
+        K("Dolor del corazón", "Una verdad que duele y libera.", "Corazón atravesado|Tres espadas|Lluvia|Nubes grises", "Catarsis|Verdad dolorosa|Sanación posible", "Pena|Traición|Aislamiento", "Decepción o ruptura; palabras que hieren.", "Noticias duras; conflicto en el equipo.", "Atravesar la pena para sanar.", "Reconocer el dolor sin esconderlo.", "¿Qué herida pide ser vista?"),
+        K("Descanso", "Pausa necesaria para recuperar la mente.", "Figura yacente|Espada bajo el cuerpo|Vitral|Tres espadas en la pared", "Reposo|Recuperación|Meditación", "Agotamiento|Evasión|Parálisis", "Tomarse un tiempo o recuperarse de una ruptura.", "Licencia o pausa estratégica.", "Silencio y recogimiento.", "Parar antes de volver a la batalla.", "¿Cuándo descansé de verdad?"),
+        K("Victoria vacía", "Ganar a cualquier costo deja soledad.", "Figura con tres espadas|Dos personas alejándose|Cielo tormentoso|Orilla", "Aprendizaje|Reconocer los límites|Retirada digna", "Humillar|Manipulación|Rencor", "Discusión donde nadie gana.", "Competencia desleal.", "Elegir cuándo soltar el orgullo.", "Elegir la paz por encima de la razón.", "¿Qué costo tiene ganar esta pelea?"),
+        K("Transición", "Alejarse de aguas turbulentas.", "Barca con pasajeros|Seis espadas|Remero|Aguas calmas adelante", "Alivio|Mudanza|Recuperación", "Cargar problemas|Resistencia al cambio|Duelo no cerrado", "Salir de una etapa difícil con compañía.", "Cambio hacia un ambiente mejor.", "Cruzar a otro estado.", "Avanzar con calma sin mirar atrás.", "¿Qué llevo conmigo a la otra orilla?"),
+        K("Estrategia", "Actuar con astucia, a veces a escondidas.", "Figura con cinco espadas|Campamento|Mirada hacia atrás|Dos espadas clavadas", "Ingenio|Táctica|Independencia", "Engaño|Mentira|Deshonestidad", "Secretos o evasivas en la pareja.", "Planear en silencio o robar ideas.", "Ser honesto con uno mismo.", "Elegir la estrategia sin engañar.", "¿De qué me escondo?"),
+        K("Atrapada", "Sentirse inmovilizada por el propio pensamiento.", "Mujer vendada|Ocho espadas|Cuerdas flojas|Charco", "Reconocer la trampa|Cambio de perspectiva|Liberación posible", "Victimismo|Miedo|Bloqueo mental", "Atrapada en creencias sobre el vínculo.", "Sentirse sin salida.", "Las ataduras se aflojan al mirarlas.", "Quitarse la venda; la salida está cerca.", "¿Quién me ató: la situación o mi miedo?"),
+        K("Insomnio", "Pensamientos que pesan de noche.", "Figura sentada en la cama|Nueve espadas colgadas|Cubrecama con rosas|Manos en el rostro", "Reconocer la ansiedad|Pedir ayuda|Procesar", "Angustia|Pesadillas|Culpa", "Preocupación excesiva sobre el vínculo.", "Estrés y agotamiento.", "Los miedos pierden fuerza al decirlos.", "Poner en palabras lo que se rumia.", "¿Qué pensamiento se repite cada noche?"),
+        K("Final", "Se agotó una etapa; ya no hay nada más que cortar.", "Figura boca abajo|Diez espadas|Amanecer|Cielo negro", "Cierre definitivo|Liberación|Nuevo comienzo", "Dramatismo|Victimismo|Resistir lo inevitable", "Fin de una relación; tocar fondo.", "Cierre de un ciclo laboral.", "Después de lo más oscuro, amanece.", "Aceptar el final: ya no puede doler más.", "¿Qué ciclo ya terminó?"),
+        K("Mente curiosa", "Hambre de saber y de decir.", "Joven con espada|Nubes|Cielo ventoso|Colinas", "Curiosidad|Vigilancia|Honestidad", "Chisme|Palabras hirientes|Impulsividad mental", "Charlas, mensajes y curiosidad.", "Aprender, investigar, comunicar.", "Preguntar sin miedo.", "Investigar antes de opinar.", "¿Qué quiero saber realmente?"),
+        K("Mente veloz", "Ideas a toda velocidad.", "Caballero con espada alzada|Caballo en carrera|Viento|Árboles doblados", "Ambición|Decisión|Rapidez mental", "Agresividad|Hablar sin pensar|Arrogancia", "Comunicación intensa; ganas de discutir o convencer.", "Acción rápida y directa.", "Cuidar que la lucidez no se vuelva dureza.", "Frenar un segundo antes de hablar.", "¿Hablo para entender o para ganar?"),
+        K("Lucidez", "Honestidad directa y mente aguda.", "Reina con espada|Mano extendida|Trono en lo alto|Nubes", "Independencia|Claridad|Experiencia", "Frialdad|Crueldad|Resentimiento", "Un vínculo honesto, sin vueltas.", "Criterio y juicio claros.", "Decir la verdad con compasión.", "Poner límites con claridad.", "¿Soy honesta conmigo?"),
+        K("Autoridad intelectual", "Decidir con razón y justicia.", "Rey con espada|Trono con mariposas|Cielo despejado|Capa azul", "Imparcialidad|Estrategia|Verdad", "Crítica|Dureza|Abuso de poder", "Pareja que valora el diálogo y la lógica.", "Asesor, abogado o juez; decisiones basadas en datos.", "Pensar con ética.", "Decidir con cabeza fría y criterio justo.", "¿Mis decisiones son justas?")
+      ],
+      [
+        K("Semilla", "Una oportunidad material concreta.", "Mano que ofrece un pentáculo|Jardín florido|Arco de rosas|Montañas", "Oportunidad|Prosperidad|Estabilidad", "Oportunidad perdida|Codicia|Mala inversión", "Un vínculo con base sólida.", "Una propuesta laboral o económica nueva.", "Valorar lo tangible.", "Cultivar la oportunidad con constancia.", "¿Qué semilla quiero plantar?"),
+        K("Equilibrio", "Hacer malabares con lo cotidiano.", "Figura que hace malabares|Dos pentáculos con infinito|Olas|Barcos", "Adaptación|Flexibilidad|Gestión", "Desorganización|Descontrol|Sobrecarga", "Equilibrar vida personal y pareja.", "Manejar varias tareas o cuentas.", "Fluir con los cambios.", "Priorizar y adaptarse.", "¿Qué estoy sosteniendo en el aire?"),
+        K("Trabajo en equipo", "Cada uno aporta su oficio.", "Artesano en un muro|Dos personas con planos|Tres pentáculos tallados|Arco de iglesia", "Colaboración|Calidad|Aprendizaje", "Falta de trabajo en equipo|Mediocridad|Críticas", "Construir juntos con esfuerzo compartido.", "Proyecto en grupo; reconocimiento del oficio.", "El trabajo bien hecho como práctica.", "Sumar saberes y pulir el detalle.", "¿Qué pieza aporto yo?"),
+        K("Aferrarse", "Cuidar lo propio hasta el punto de no soltar.", "Figura con corona|Pentáculo en el pecho|Dos pentáculos a los pies|Ciudad al fondo", "Seguridad|Ahorro|Estabilidad", "Avaricia|Control|Miedo a perder", "Posesividad o miedo a abrirse.", "Ahorrar o proteger recursos.", "Soltar el apego.", "Cuidar lo propio sin cerrarse.", "¿Qué estoy sujetando demasiado?"),
+        K("Escasez", "Sentirse fuera, en tiempos difíciles.", "Dos figuras en la nieve|Vitral con pentáculos|Muletas|Iglesia iluminada", "Pedir ayuda|Solidaridad|Resiliencia", "Pobreza|Aislamiento|Vergüenza", "Sentirse al margen en el vínculo.", "Crisis económica o desempleo.", "La ayuda está más cerca de lo que parece.", "Pedir ayuda: la puerta está abierta.", "¿Qué ayuda estoy dejando pasar?"),
+        K("Generosidad", "Dar y recibir con justicia.", "Hombre con balanza|Monedas repartidas|Dos mendigos|Seis pentáculos", "Generosidad|Reciprocidad|Apoyo", "Deudas|Favores condicionados|Desigualdad", "Dar y recibir cuidados con equilibrio.", "Préstamo, aumento o ayuda.", "La abundancia circula.", "Compartir sin esperar nada.", "¿Doy y recibo en equilibrio?"),
+        K("Paciencia", "Esperar la cosecha tras años de siembra.", "Figura apoyada en una azada|Arbusto con siete pentáculos|Mirada pensativa|Campo", "Perseverancia|Evaluación|Inversión a largo plazo", "Impaciencia|Frustración|Esfuerzo sin resultado", "Vínculo que necesita tiempo.", "Evaluar los resultados del esfuerzo.", "Confiar en los tiempos de la tierra.", "Revisar el avance y seguir cultivando.", "¿Qué siembra espera su tiempo?"),
+        K("Maestría", "El oficio se perfecciona con práctica.", "Artesano con martillo|Ocho pentáculos tallados|Banco de trabajo|Pueblo al fondo", "Dedicación|Habilidad|Calidad", "Perfeccionismo|Trabajo mecánico|Falta de motivación", "Esfuerzo diario por cuidar el vínculo.", "Aprendizaje y especialización.", "Hacer de lo cotidiano una práctica.", "Practicar con constancia y atención.", "¿Qué oficio quiero dominar?"),
+        K("Independencia", "Disfrutar lo conseguido con esfuerzo.", "Mujer en un jardín|Halcón en el guante|Viñedo|Nueve pentáculos", "Autosuficiencia|Refinamiento|Logro personal", "Soledad|Dependencia del lujo|Aislamiento", "Amor propio; bienestar sin depender de nadie.", "Estabilidad económica ganada.", "Gozar sin culpa lo construido.", "Disfrutar los frutos de lo trabajado.", "¿Me permito disfrutar lo que logré?"),
+        K("Legado", "Riqueza que se transmite entre generaciones.", "Anciano con perros|Familia bajo un arco|Diez pentáculos|Castillo", "Herencia|Estabilidad familiar|Tradición", "Conflictos de herencia|Presión familiar|Riqueza sin sentido", "Familia sólida o proyecto de vida compartido.", "Negocio familiar o patrimonio.", "Lo que se deja a quienes siguen.", "Pensar a largo plazo y en comunidad.", "¿Qué legado quiero dejar?"),
+        K("Estudiante", "Un plan concreto que empieza a tomar forma.", "Joven con pentáculo|Campo arado|Flores|Colinas", "Aprendizaje|Oportunidad|Diligencia", "Falta de enfoque|Procrastinación|Ambición vacía", "Un vínculo que empieza con paso firme.", "Estudio, beca o primer trabajo.", "Observar con atención.", "Empezar de a poco, con base.", "¿Qué quiero aprender a construir?"),
+        K("Constancia", "Avanzar despacio pero seguro.", "Caballero con pentáculo|Caballo quieto|Campo arado|Hojas de roble", "Responsabilidad|Fiabilidad|Rutina", "Estancamiento|Terquedad|Aburrimiento", "Una pareja confiable y estable.", "Trabajo metódico y de resultados lentos.", "El camino lento también llega.", "Mantener el ritmo y no apurarse.", "¿Qué hábito me sostiene?"),
+        K("Nutrición", "Cuidar, proveer y hacer del hogar un refugio.", "Reina con pentáculo|Jardín florido|Conejo|Trono tallado", "Practicidad|Calidez|Abundancia", "Materialismo|Descuido de sí|Sobreprotección", "Amor concreto: cuidados y hogar.", "Gestión de recursos con sentido práctico.", "Conectar con la naturaleza.", "Cuidar lo concreto con ternura.", "¿Cómo cuido mi cuerpo y mi espacio?"),
+        K("Prosperidad", "Logro material con generosidad.", "Rey en trono|Racimos de uvas|Castillo|Pentáculo en mano", "Éxito|Seguridad|Liderazgo práctico", "Obsesión por el dinero|Terquedad|Control", "Pareja estable que protege y provee.", "Empresario o líder con resultados.", "Usar la riqueza con sentido.", "Construir con visión y compartir lo logrado.", "¿Para qué quiero prosperar?")
+      ]
+    ];
+    const LAY = {
+      1: [[105, 205, 2.2]],
+      2: [[105, 110, 1.4], [105, 250, 1.4]],
+      3: [[105, 95, 1.25], [105, 185, 1.25], [105, 275, 1.25]],
+      4: [[62, 120, 1.3], [148, 120, 1.3], [62, 250, 1.3], [148, 250, 1.3]],
+      5: [[62, 105, 1.2], [148, 105, 1.2], [105, 185, 1.2], [62, 265, 1.2], [148, 265, 1.2]],
+      6: [[62, 100, 1.1], [148, 100, 1.1], [62, 185, 1.1], [148, 185, 1.1], [62, 270, 1.1], [148, 270, 1.1]],
+      7: [[62, 95, 1], [148, 95, 1], [62, 180, 1], [148, 180, 1], [62, 265, 1], [148, 265, 1], [105, 138, 1]],
+      8: [[62, 95, 1], [148, 95, 1], [62, 180, 1], [148, 180, 1], [62, 265, 1], [148, 265, 1], [105, 138, 1], [105, 222, 1]],
+      9: [[62, 80, 0.9], [148, 80, 0.9], [62, 150, 0.9], [148, 150, 0.9], [62, 220, 0.9], [148, 220, 0.9], [62, 290, 0.9], [148, 290, 0.9], [105, 185, 0.9]],
+      10: [[62, 75, 0.85], [148, 75, 0.85], [62, 148, 0.85], [148, 148, 0.85], [62, 222, 0.85], [148, 222, 0.85], [62, 295, 0.85], [148, 295, 0.85], [105, 112, 0.85], [105, 258, 0.85]]
+    };
+    const HOLD = { 10: [158, 182, 1.4], 11: [155, 196, 1.3], 12: [152, 208, 1.3], 13: [158, 200, 1.5] };
+    const st = this.state || {};
+    const mode = st.mode === "m" ? "m" : "M";
+    const isMinor = mode === "m";
+    const i = st.i != null ? st.i : 4;
+    const su = st.suit != null ? st.suit : 0;
+    const r = st.r != null ? st.r : 0;
+    const total = isMinor ? 56 : D.length;
+    const S = SUITS[su];
+    let c, tipo;
+    if (isMinor) {
+      const m = MN[su][r];
+      c = Object.assign({}, m, { nombre: RANKS[r].toUpperCase() + " DE " + S.up, n: RSHORT[r], claves: m.luz.slice(0, 3).join(" ~ "), frase: m.consejo, nota: S.nota });
+      tipo = "Arcano Menor · " + S.name + " · " + RSHORT[r];
+    } else {
+      c = D[i];
+      tipo = "Arcano Mayor · " + c.n;
+    }
+    const L = (a) => a.map((t) => ({ t: t }));
+    const sel = {};
+    D.forEach((_, k) => { sel["s" + k] = (!isMinor && k === i); });
+    const posRaw = r < 10 ? LAY[r + 1] : [HOLD[r]];
+    const pos = posRaw.map((a) => ({ l: (a[0] / 210 * 100).toFixed(2) + "%", tp: (a[1] / 360 * 100).toFixed(2) + "%", w: (60 * a[2] / 210 * 100).toFixed(2) + "%" }));
+    const goTo = (idx) => this.setState({ suit: Math.floor(idx / 14), r: idx % 14 });
+    const curIdx = su * 14 + r;
+    return {
+      isMinor: isMinor,
+      tipo: tipo,
+      bg: S.bg,
+      acc: S.acc,
+      isAce: isMinor && r === 0,
+      fSota: isMinor && r === 10,
+      fCab: isMinor && r === 11,
+      fReina: isMinor && r === 12,
+      fRey: isMinor && r === 13,
+      uB: isMinor && su === 0,
+      uC: isMinor && su === 1,
+      uE: isMinor && su === 2,
+      uO: isMinor && su === 3,
+      pos: pos,
+      tabMayBg: isMinor ? "#FFFEFA" : "#D12B2B",
+      tabMayFg: isMinor ? "#2B2B2B" : "#FFFEFA",
+      tabMenBg: isMinor ? "#D12B2B" : "#FFFEFA",
+      tabMenFg: isMinor ? "#FFFEFA" : "#2B2B2B",
+      goMayores: () => this.setState({ mode: "M" }),
+      goMenores: () => this.setState({ mode: "m" }),
+      suitBtns: SUITS.map((x, k) => ({
+        name: x.name,
+        label: "Palo de " + x.name,
+        bg: k === su ? "#D12B2B" : "#FFFEFA",
+        fg: k === su ? "#FFFEFA" : "#2B2B2B",
+        pick: () => this.setState({ suit: k })
+      })),
+      nombre: c.nombre,
+      num: c.n,
+      esencia: c.esencia,
+      signif: c.signif,
+      simb: L(c.simb),
+      luz: L(c.luz),
+      sombra: L(c.sombra),
+      amor: c.amor,
+      trabajo: c.trabajo,
+      espiritu: c.espiritu,
+      consejo: c.consejo,
+      reflex: c.reflex,
+      claves: c.claves,
+      frase: c.frase,
+      nota: c.nota,
+      ...sel,
+      chips: isMinor
+        ? RANKS.map((x, k) => ({
+            n: RSHORT[k],
+            label: x + " de " + S.name,
+            bg: k === r ? "#D12B2B" : "#FFFEFA",
+            fg: k === r ? "#FFFEFA" : "#2B2B2B",
+            pick: () => this.setState({ r: k })
+          }))
+        : D.map((x, k) => ({
+            n: x.n,
+            label: "Arcano " + x.n + ", " + x.nombre,
+            bg: k === i ? "#D12B2B" : "#FFFEFA",
+            fg: k === i ? "#FFFEFA" : "#2B2B2B",
+            pick: () => this.setState({ i: k })
+          })),
+      prev: () => (isMinor ? goTo((curIdx + total - 1) % total) : this.setState({ i: (i + total - 1) % total })),
+      next: () => (isMinor ? goTo((curIdx + 1) % total) : this.setState({ i: (i + 1) % total }))
+    };
+  }
+}
+
+
+function lookup(path, scope) {
+  path = path.trim();
+  if (path === 'true') return true;
+  if (path === 'false') return false;
+  if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+  const parts = path.split('.');
+  let v = (scope.locals && parts[0] in scope.locals) ? scope.locals[parts[0]] : scope.vals[parts[0]];
+  for (let k = 1; k < parts.length && v != null; k++) v = v[parts[k]];
+  return v;
+}
+function interp(str, scope) {
+  const whole = str.match(/^\s*\{\{([^}]+)\}\}\s*$/);
+  if (whole) return { raw: true, value: lookup(whole[1], scope) };
+  return { raw: false, value: str.replace(/\{\{([^}]+)\}\}/g, (m, p) => { const v = lookup(p, scope); return v == null ? '' : String(v); }) };
+}
+function build(node, scope, parent) {
+  if (node.nodeType === 3) {
+    const r = interp(node.nodeValue, scope);
+    parent.appendChild(document.createTextNode(r.value == null ? '' : String(r.value)));
+    return;
+  }
+  if (node.nodeType !== 1) return;
+  const tag = node.localName;
+  if (tag === 'sc-if') {
+    if (interp(node.getAttribute('value') || 'false', scope).value) node.childNodes.forEach((ch) => build(ch, scope, parent));
+    return;
+  }
+  if (tag === 'sc-for') {
+    const list = interp(node.getAttribute('list') || '', scope).value || [];
+    const as = node.getAttribute('as');
+    list.forEach((item, idx) => {
+      const locals = Object.assign({}, scope.locals, { [as]: item, $index: idx });
+      node.childNodes.forEach((ch) => build(ch, { vals: scope.vals, locals: locals }, parent));
+    });
+    return;
+  }
+  const el = document.createElementNS(node.namespaceURI, tag);
+  for (const a of node.attributes) {
+    if (a.name.indexOf('hint-') === 0) continue;
+    const r = interp(a.value, scope);
+    if (/^on/i.test(a.name) && typeof r.value === 'function') { el.addEventListener(a.name.slice(2).toLowerCase(), r.value); continue; }
+    el.setAttribute(a.name, r.value == null ? '' : String(r.value));
+  }
+  node.childNodes.forEach((ch) => build(ch, scope, el));
+  parent.appendChild(el);
+}
+const comp = new Component();
+const app = document.getElementById('app');
+const tpl = document.getElementById('tpl');
+function render() {
+  const btns = Array.from(app.querySelectorAll('button'));
+  const fi = btns.indexOf(document.activeElement);
+  const chips = app.querySelector('.chips');
+  const sl = chips ? chips.scrollLeft : 0;
+  const frag = document.createDocumentFragment();
+  const scope = { vals: comp.renderVals(), locals: {} };
+  tpl.content.childNodes.forEach((ch) => build(ch, scope, frag));
+  app.replaceChildren(frag);
+  const nc = app.querySelector('.chips');
+  if (nc) nc.scrollLeft = sl;
+  if (fi >= 0) { const nb = app.querySelectorAll('button')[fi]; if (nb) nb.focus({ preventScroll: true }); }
+}
+render();
+
+</script>
+</body>
+</html>
